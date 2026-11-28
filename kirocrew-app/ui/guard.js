@@ -54,7 +54,7 @@ function render() {
     tb.append(tr);
   }
   document.documentElement.dataset.ready = '1';
-  function fail(msg) { status.textContent = msg; status.className = 'bad'; document.documentElement.dataset.ready = 'err'; }
+  function fail(msg) { status.textContent = msg; status.className = 'bad'; document.documentElement.dataset.ready = 'err'; $('proof').textContent = 'Not computed. Fix the policy above; the numbers below are cleared so they cannot be mistaken for this policy.'; $('sankey').replaceChildren(); $('pools').tBodies[0].replaceChildren(); }
 }
 
 async function init() {
@@ -62,7 +62,7 @@ async function init() {
   let saved = null; try { saved = localStorage.getItem(KEY); } catch { /* ignore */ }
   $('policy').value = saved || defaultText;
   if (params.get('theme')) document.documentElement.dataset.theme = params.get('theme');
-  if (params.get('spent')) try { spent = JSON.parse(params.get('spent')); } catch { /* ignore */ }
+  if (params.get('spent')) try { const s = JSON.parse(params.get('spent')); if (s && typeof s === 'object' && !Array.isArray(s)) spent = s; } catch { /* ignore */ }
   $('run').addEventListener('click', render);
   $('reset').addEventListener('click', () => { $('policy').value = defaultText; spent = {}; render(); });
   $('theme').addEventListener('click', () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; });
