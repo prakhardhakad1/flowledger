@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Core boundary check",
+  "description": "Fail if packages/core imports from apps/* or from a bare package name (zero-dependency rule).",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/core/src/**/*.js"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "node packages/core/scripts/check-boundary.mjs"
+  }
+}

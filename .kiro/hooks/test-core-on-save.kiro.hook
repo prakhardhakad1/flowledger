@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run core tests on save",
+  "description": "When a core source or test file is saved, run the core tests one file at a time.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/core/src/**/*.js", "packages/core/test/**/*.js"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "node packages/core/scripts/run-tests.mjs"
+  }
+}

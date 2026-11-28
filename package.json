@@ -1,0 +1,12 @@
+{
+  "name": "flowledger",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "FlowLedger: exact, explainable money flows. Zero-dependency core plus two apps.",
+  "license": "MIT",
+  "scripts": {
+    "test": "node packages/core/scripts/run-tests.mjs",
+    "check:boundary": "node packages/core/scripts/check-boundary.mjs"
+  }
+}
