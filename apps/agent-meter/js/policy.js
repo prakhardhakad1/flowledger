@@ -32,7 +32,7 @@ export function parsePolicy(input) {
   if (!o || typeof o !== 'object' || Array.isArray(o)) return { policy: null, errors: [{ path: '', message: 'The policy must be a JSON object.' }], warnings };
 
   const budget = parseMicro(o.budget);
-  if (budget === null || budget <= 0n) err('budget', 'Budget must be a positive whole number of micro-credits, for example "80000000" (= 80 credits).');
+  if (budget === null || budget <= 0n) err('budget', 'Budget must be a positive amount, up to 6 decimals. In JSON it is whole micro-credits as text, like "80000000" (80 credits).');
   if (!isInt(o.reserveBps, 0, 5000)) err('reserveBps', 'Reserve must be a whole number of basis points from 0 to 5000.');
   const run = { tasks: o.run?.tasks ?? 120, load: o.run?.load ?? 100 };
   if (!isInt(run.tasks, 10, 400)) err('run.tasks', 'Tasks per run must be a whole number from 10 to 400.');
@@ -43,7 +43,7 @@ export function parsePolicy(input) {
   for (const [id, m] of Object.entries(o.models ?? {})) {
     if (!ID_RE.test(id)) err(`models.${id}`, `Model id "${id}" must be lowercase letters, digits or _ and start with a letter.`);
     const a = parseMicro(m?.inPerM), b = parseMicro(m?.outPerM);
-    if (a === null || b === null) err(`models.${id}`, `Model "${id}": prices per 1M tokens must be whole micro-credit strings.`);
+    if (a === null || b === null) err(`models.${id}`, `Model "${id}": prices per 1M tokens must be amounts of credits (JSON: whole micro-credits as text).`);
     else models[id] = { label: String(m.label ?? id).slice(0, 24), inPerM: a, outPerM: b };
   }
 
@@ -63,7 +63,7 @@ export function parsePolicy(input) {
     let cap = null;
     if (p?.cap !== null && p?.cap !== undefined && p?.cap !== '') {
       cap = parseMicro(p.cap);
-      if (cap === null) err(at + '.cap', `${name}: cap must be a whole micro-credit string or null.`);
+      if (cap === null) err(at + '.cap', `${name}: cap must be an amount of credits, or empty for no cap (JSON: micro-credits as text or null).`);
     }
     const kind = KINDS.includes(p?.kind) ? p.kind : 'misc';
     pools.push({ id: p?.id, label: String(p?.label || p?.id || '').slice(0, 24), kind, model: p?.model, bps: p?.bps, priority: p?.priority, cap, spillTo: p?.spillTo ? p.spillTo : null });
