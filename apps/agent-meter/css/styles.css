@@ -74,6 +74,7 @@ input.mono, textarea.mono { font-family: var(--mono); }
 
 /* hero */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 16px; }
+.big.long { font-size: clamp(2rem, 4.6vw, 3.6rem); overflow-wrap: normal; }
 .saved { position: relative; overflow: hidden; border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
 .saved::after { content: ""; position: absolute; inset: 0; background: radial-gradient(500px 160px at 15% 0%, color-mix(in srgb, var(--accent) 18%, transparent), transparent 70%); pointer-events: none; }
 .eyebrow { font: 700 .75rem var(--sans); letter-spacing: .16em; text-transform: uppercase; color: var(--dim); }

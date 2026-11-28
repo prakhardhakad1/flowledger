@@ -108,7 +108,8 @@ function announce(f) {
 function renderHero(P, f, s) {
   const N = S.tasks.length;
   $('saved').textContent = fmt(s.saved < 0n ? 0n : s.saved);
-  $('saved').setAttribute('aria-label', `${fmt(s.saved)} ${unitTxt()} saved`);
+  $('saved').classList.toggle('long', $('saved').textContent.length > 9);
+$('saved').setAttribute('aria-label', `${fmt(s.saved)} ${unitTxt()} saved`);
   $('saved-sub').textContent = S.tick === 0 ? 'Press play to stream the run.' : `Same ${S.tick} tasks, ${unitTxt()}: ${fmt(s.ungovDemand)} without the governor, ${fmt(s.governedSpent)} with it.`;
   const kp = (k, v, sub) => h('div', { class: 'kpi' }, h('span', { class: 'k' }, k), h('span', { class: 'v mono' }, v), h('span', { class: 'kd' }, sub));
   fill($('kpis'),

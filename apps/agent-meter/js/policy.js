@@ -33,7 +33,7 @@ export function parsePolicy(input) {
 
   const budget = parseMicro(o.budget);
   if (budget === null || budget <= 0n) err('budget', 'Budget must be a positive amount, up to 6 decimals. In JSON it is whole micro-credits as text, like "80000000" (80 credits).');
-  if (!isInt(o.reserveBps, 0, 5000)) err('reserveBps', 'Reserve must be a whole number of basis points from 0 to 5000.');
+  if (!isInt(o.reserveBps, 0, 5000)) err('reserveBps', 'Reserve must be from 0% to 50% (whole basis points, 0 to 5000, in JSON).');
   const run = { tasks: o.run?.tasks ?? 120, load: o.run?.load ?? 100 };
   if (!isInt(run.tasks, 10, 400)) err('run.tasks', 'Tasks per run must be a whole number from 10 to 400.');
   if (!isInt(run.load, 10, 400)) err('run.load', 'Load must be a whole percent from 10 to 400.');
