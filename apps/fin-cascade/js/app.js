@@ -101,7 +101,7 @@ payoutEl.addEventListener('input', () => {
   const p = parseRupees(payoutEl.value);
   const bad = p === null || p > 10n ** 15n;
   payoutEl.setAttribute('aria-invalid', String(bad));
-  if (bad) { say('amount-msg', payoutEl.value.trim() === '' ? 'Type an amount, like 150000.' : 'Use digits only, with up to 2 decimals. Showing your last amount.'); return; }
+  if (bad) { say('amount-msg', payoutEl.value.trim() === '' ? 'Type an amount, like 150000.' : p !== null ? 'That is above the limit of ₹10,00,00,00,00,000. Showing your last amount.' : 'Use digits only, with up to 2 decimals. Showing your last amount.'); return; }
   state.payout = p;
   if (p > BigInt(state.sliderMax) * 100n) setSlider(); else sliderEl.value = String(rupeesNum(p));
   syncPayoutInputs(true);
