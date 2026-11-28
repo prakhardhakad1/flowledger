@@ -85,10 +85,16 @@ export function mountEditor(root, api) {
   json.setAttribute('aria-describedby', 'json-msg');
   json.addEventListener('input', () => {
     try { const o = JSON.parse(json.value); if (o && typeof o === 'object') api.set(o, 'json'); jsonMsg.textContent = ''; }
-    catch (e) { jsonMsg.textContent = 'Not valid JSON yet: ' + e.message; api.onEdit('json-bad'); }
+    catch (e) { jsonMsg.textContent = 'Not valid JSON yet: ' + e.message; api.onEdit('json-bad'); markStale(); }
   });
 
+  function markStale() {
+    errBox.classList.add('stale'); errBox.classList.remove('has-err');
+    fill(errBox, h('p', { class: 'stalemsg' }, 'Policy check is out of date: the JSON above is not valid, so the last result no longer applies.'));
+  }
+
   function renderErrors() {
+    errBox.classList.remove('stale');
     const { errors, warnings } = api.getState();
     fill(errBox,
       errors.length ? h('ul', { class: 'bad' }, errors.map((e) => h('li', null, h('b', null, 'Error '), e.message, e.path && h('code', null, ' ' + e.path)))) : h('p', { class: 'okmsg' }, 'Policy is valid. The core accepted the graph.'),

@@ -135,7 +135,7 @@ input.mono, textarea.mono { font-family: var(--mono); }
 .okp .pb { color: var(--good); } .badp .pb { color: var(--bad); }
 .pf { color: var(--dim); overflow-wrap: anywhere; }
 .flowbox { width: 100%; overflow-x: auto; min-height: 200px; }
-.flowbox svg { display: block; max-width: none; }
+.flowbox svg { display: block; max-width: 100%; height: auto; }
 .lk { fill: none; stroke-opacity: .5; }
 .lk.spill { stroke-dasharray: 9 5; stroke-opacity: .85; }
 .lk.unalloc { stroke-dasharray: 2 4; stroke-opacity: .6; }
@@ -231,3 +231,4 @@ details { margin-top: 8px; } summary { cursor: pointer; font-weight: 600; font-s
 
 .chartbox { overflow-x: auto; }
 @media (max-width: 720px) { .chartbox svg { min-width: 620px; } }
+.errs.stale { opacity: .9; } .stalemsg { color: var(--warn); font-weight: 600; font-size: .85rem; }

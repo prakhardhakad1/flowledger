@@ -249,7 +249,7 @@ function wire() {
     else if (e.key === 'ArrowLeft') { setPlaying(false); goto(S.tick - 1); }
   });
   let rt = 0;
-  new ResizeObserver(() => { const w = Math.floor($('flow').clientWidth); if (S.policy && Math.abs(w - flowW) > 8) { clearTimeout(rt); rt = setTimeout(() => renderFlowView(S.policy, S.frames[S.tick]), 80); } }).observe($('flow'));
+  new ResizeObserver(() => { const w = Math.floor($('flow').clientWidth); if (S.policy && Math.abs(w - flowW) > 2) { clearTimeout(rt); rt = setTimeout(() => renderFlowView(S.policy, S.frames[S.tick]), 80); } }).observe($('flow'));
 }
 function setView(v) { S.view = v; $('v-dia').setAttribute('aria-pressed', String(v === 'dia')); $('v-tab').setAttribute('aria-pressed', String(v === 'tab')); if (S.policy) renderFlowView(S.policy, S.frames[S.tick]); }
 
