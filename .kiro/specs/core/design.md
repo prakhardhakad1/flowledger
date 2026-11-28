@@ -24,10 +24,10 @@ parseGraph(jsonStringOrObject) -> Graph    // strings -> BigInt, validates amoun
 stringify(value, space?) -> string         // BigInt -> string
 serializeResult(result, space?) -> string
 parseAmount(value) -> bigint               // throws BAD_AMOUNT
-largestRemainder(total, weights, denom, keys) -> bigint[]
+largestRemainder(base, weights, denom, keys, total?) -> bigint[]
 formatAmount(minor, opts?) -> string       // { decimals=2, grouping='indian'|'western', symbol='', sep=',', dot='.' }
 formatINR(paise) -> string                 // "₹12,34,567.89"
-formatCredits(micro) -> string             // "1.500000"
+formatCredits(micro) -> string             // "1,234.500000"
 topoOrder(graph) -> string[]
 layoutSankey(graph, result, opts?) -> Layout
 renderSankeySvg(layout, opts?) -> string   // ui/sankey-svg.js
@@ -54,7 +54,7 @@ TraceStep = { n, kind, node, edge?, amount, rule, why }
 1. Validate. Compute `topoOrder` (Kahn, smallest id first). Edges and `spillTo` are dependencies.
 2. Inflow of each node = source input + edge amounts into it + spill into it.
 3. At each node in order: apply the node cap (excess goes to `spillTo` or is unallocated).
-4. A sink keeps everything accepted. Other nodes serve tiers:
+4. A sink keeps everything accepted. Gates compare against the accepted inflow (after the node cap).. Other nodes serve tiers:
    - fixed: `min(amount, cap, remaining)`.
    - percent: `base` = remaining after fixed. Exact share = `base*bps/10000`. Target total = `floor(base*sumBps/10000)`. Floors are given first, then the rest by largest remainder.
    - remainder: split `remaining` with weights all 1.
