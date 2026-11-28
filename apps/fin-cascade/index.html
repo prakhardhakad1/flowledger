@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fin Cascade: route every paisa of your payout</title>
+<meta name="description" content="A one-shot income waterfall for Indian freelancers and small startups. Enter a payout, see where every paisa goes, with proof. Built on the FlowLedger core.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230f5c4d'/%3E%3Cpath d='M7 9h18M7 16h12M7 23h6' stroke='%23f6c76b' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+  // Set the theme before first paint so there is no flash.
+  try { var s = JSON.parse(localStorage.getItem('fincascade.v1') || '{}').theme; if (s === 'light' || s === 'dark') document.documentElement.dataset.theme = s; } catch (e) {}
+</script>
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the payout</a>
+<header class="top">
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="var(--brand)"/><path d="M7 9h18M7 16h12M7 23h6" stroke="var(--accent)" stroke-width="3.4" stroke-linecap="round"/></svg>
+    <div>
+      <div class="brand-name">Fin Cascade</div>
+      <div class="brand-sub">Every paisa, routed and proven</div>
+    </div>
+  </div>
+  <div class="top-actions">
+    <span class="chip core-chip" title="All money math runs in the FlowLedger core, in whole paise (BigInt).">FlowLedger core v1</span>
+    <button id="theme" class="btn ghost" type="button" aria-pressed="false"><span aria-hidden="true" id="theme-ico">&#9680;</span><span id="theme-txt">Dark</span></button>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero card" aria-labelledby="hero-h">
+    <div class="hero-copy">
+      <p class="eyebrow">One payment in, every paisa routed</p>
+      <h1 id="hero-h">A client just paid you</h1>
+    </div>
+    <div class="amount-row">
+      <label class="sr-only" for="payout">Payout amount in rupees</label>
+      <span class="rupee" aria-hidden="true">&#8377;</span>
+      <input id="payout" class="amount" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" aria-describedby="amount-msg">
+    </div>
+    <p id="amount-msg" class="hint" role="status"></p>
+    <div class="slider-wrap">
+      <label class="sr-only" for="slider">Drag to change the payout</label>
+      <input id="slider" type="range" min="0" max="1000000" step="1000" value="150000">
+      <div class="slider-scale" aria-hidden="true"><span>&#8377;0</span><span id="slider-max"></span></div>
+    </div>
+    <div class="hero-foot">
+      <div class="presets" role="group" aria-label="Start from a preset" id="presets"></div>
+      <div id="proof" class="proof" role="status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="impact" class="impact" aria-labelledby="impact-h">
+    <h2 id="impact-h" class="sr-only">What this payout does</h2>
+    <div class="tiles" id="tiles"></div>
+    <div class="compare card" id="compare"></div>
+  </section>
+
+  <div class="layout">
+    <section id="flow" class="card area-flow" aria-labelledby="flow-h">
+      <div class="card-head">
+        <h2 id="flow-h">Where it goes</h2>
+        <div class="seg" role="tablist" aria-label="View">
+          <button role="tab" id="tab-diagram" aria-controls="view-diagram" aria-selected="true" type="button">Diagram</button>
+          <button role="tab" id="tab-table" aria-controls="view-table" aria-selected="false" tabindex="-1" type="button">Table</button>
+        </div>
+      </div>
+      <ul class="legend" id="legend" aria-label="Colour key"></ul>
+      <div id="view-diagram" role="tabpanel" aria-labelledby="tab-diagram"><div id="sankey-host" class="sankey-host"></div><p id="flow-empty" class="empty" hidden>Enter an amount above to see it flow.</p></div>
+      <div id="view-table" role="tabpanel" aria-labelledby="tab-table" class="table-wrap" hidden></div>
+    </section>
+
+    <section id="buckets" class="card area-buckets" aria-labelledby="buckets-h">
+      <div class="card-head"><h2 id="buckets-h">Your buckets</h2><span class="hint" id="buckets-hint"></span></div>
+      <div class="bucket-grid" id="bucket-grid"></div>
+    </section>
+
+    <aside id="plan" class="card area-plan" aria-labelledby="plan-h">
+      <div class="card-head">
+        <h2 id="plan-h">Your plan</h2>
+        <span class="save-state" id="save-state" role="status"></span>
+      </div>
+      <div class="plan-meta">
+        <div class="field"><label for="plan-name">Plan name</label><input id="plan-name" type="text" maxlength="40"></div>
+        <div class="field gst-field">
+          <label class="check"><input type="checkbox" id="gst-on"> <span>Payment includes GST</span></label>
+          <div class="gst-rate"><label for="gst-rate">GST rate %</label><input id="gst-rate" type="text" inputmode="decimal" size="4"></div>
+        </div>
+      </div>
+      <div class="seg wide" role="tablist" aria-label="Plan editor">
+        <button role="tab" id="tab-form" aria-controls="pane-form" aria-selected="true" type="button">Form</button>
+        <button role="tab" id="tab-json" aria-controls="pane-json" aria-selected="false" tabindex="-1" type="button">Advanced: JSON</button>
+      </div>
+      <div id="issues" class="issues" role="alert" aria-live="assertive"></div>
+      <div id="pane-form" role="tabpanel" aria-labelledby="tab-form">
+        <p class="hint">Steps run in order, 1 first. Inside a step the order is fixed rupees, then percent, then remainder. Remainder rules share what is left equally.</p>
+        <div id="rules" class="rules"></div>
+        <button id="add-rule" class="btn" type="button">+ Add a bucket</button>
+      </div>
+      <div id="pane-json" role="tabpanel" aria-labelledby="tab-json" hidden>
+        <p class="hint">Amounts are in paise as text. Percent is in basis points (1500 = 15%). Valid edits apply live.</p>
+        <label class="sr-only" for="json">Plan as JSON</label>
+        <textarea id="json" spellcheck="false" rows="16"></textarea>
+        <p id="json-status" class="json-status" role="status"></p>
+        <details class="graph-peek"><summary>Compiled core graph (read only)</summary><pre id="graph-json" tabindex="0"></pre></details>
+      </div>
+      <div class="plan-actions">
+        <button id="export" class="btn" type="button">Export JSON</button>
+        <button id="import" class="btn" type="button">Import JSON</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+        <button id="reset" class="btn ghost" type="button">Reset preset</button>
+      </div>
+      <p id="plan-msg" class="hint" role="status"></p>
+    </aside>
+
+    <section id="explain" class="card area-explain" aria-labelledby="explain-h">
+      <div class="card-head"><h2 id="explain-h">Explain every step</h2></div>
+      <ol class="explain" id="explain-list"></ol>
+      <details class="raw"><summary>Show the raw core trace</summary><pre id="raw-trace" tabindex="0"></pre></details>
+    </section>
+
+    <section id="outputs" class="card area-outputs" aria-labelledby="outputs-h">
+      <div class="card-head"><h2 id="outputs-h">Transfer checklist</h2></div>
+      <p class="print-only" id="print-head"></p>
+      <ul class="checklist" id="checklist"></ul>
+      <div class="plan-actions no-print">
+        <button id="copy" class="btn primary" type="button">Copy checklist</button>
+        <button id="csv" class="btn" type="button">Download CSV</button>
+        <button id="print" class="btn" type="button">Print</button>
+      </div>
+      <p id="out-msg" class="hint no-print" role="status"></p>
+    </section>
+  </div>
+</main>
+
+<footer class="foot">
+  <p>Fin Cascade is a planning aid, not tax advice. Rates in the presets are examples. Money is exact: whole paise, no floating point. Built on the FlowLedger core for the Kiroween 2026 Skeleton Crew.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
