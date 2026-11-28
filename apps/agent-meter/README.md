@@ -9,7 +9,7 @@ Unit: **micro-credits** (BigInt). 1 credit = 1,000,000. Prices are per 1M tokens
 python -m http.server 8080 --bind 127.0.0.1     # from the repo root
 # open http://127.0.0.1:8080/apps/agent-meter/index.html
 ```
-No build, no dependencies, no network. Test: `node --test apps/agent-meter/test`.
+No build, no dependencies, no network. Test: `node --test apps/agent-meter/test/*.test.js`.
 URL options for demos: `?preset=solo|team|crunch&seed=abc&tick=60&theme=light&units=micro&view=table&play=1&delay=20`.
 
 ## How it works
@@ -25,3 +25,4 @@ Play, pause, step, back, reset, scrub, speed, seed (+ dice). Live pool meters, a
 
 ## Limits
 The whole run is precomputed per (policy, seed), up to 400 tasks, and revealed by the transport. Task data is simulated. Tested in Chromium only.
+
