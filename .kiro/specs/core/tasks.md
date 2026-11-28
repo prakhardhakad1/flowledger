@@ -11,5 +11,5 @@
 - [x] 9. `layoutSankey` and `renderSankeySvg` _R8_
 - [x] 10. Unit tests for 4-9
 - [x] 11. Property tests: conservation, caps, cycles, shuffle, zero inflow, 1-paisa remainders, spill chains, gate boundary _R4, R5_
-- [ ] 12. README, examples (freelancer, agent budget)
-- [ ] 13. Tag `core-v1`
+- [x] 12. README, examples (freelancer, agent budget)
+- [x] 13. Tag `core-v1`
