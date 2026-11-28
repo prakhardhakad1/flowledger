@@ -24,6 +24,9 @@ export function createSankey(host) {
   root.append(gLinks, gNodes, gPills);
   svg.append(title, root);
   host.append(svg);
+  const legend = document.createElement('ul');
+  legend.className = 'sk-legend';
+  host.append(legend);
   /** @type {Map<string, SVGElement>} */ const nodeEls = new Map();
   /** @type {Map<string, SVGElement>} */ const linkEls = new Map();
   /** @type {Map<string, SVGElement>} */ const pillEls = new Map();
@@ -45,8 +48,11 @@ export function createSankey(host) {
       const leftPad = 24, labelW = narrow ? 118 : 200;
       const height = narrow ? 470 : 430;
       const layout = layoutSankey(graph, result, { width: width - leftPad - labelW, height, nodeWidth: 12, nodePad: narrow ? 12 : 16, margin: 8 });
-      if (!layout.nodes.length) { svg.style.display = 'none'; return false; }
+      if (!layout.nodes.length) { svg.style.display = 'none'; legend.hidden = true; return false; }
       svg.style.display = '';
+      // narrow: labels do not fit beside the ribbons, so the full names and amounts go in a list under the diagram
+      legend.hidden = !narrow;
+      legend.replaceChildren(...(narrow ? layout.nodes.map((n) => { const li = document.createElement('li'); li.dataset.kind = o.kindOf(n.id); const b = document.createElement('b'); b.textContent = n.label; li.append(b, ' ' + o.format(n.value)); return li; }) : []));
       svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
       svg.style.height = `${height}px`;
       svg.setAttribute('aria-label', o.title);
@@ -93,7 +99,8 @@ export function createSankey(host) {
           t.removeAttribute('transform');
           t.setAttribute('text-anchor', 'start');
           t.setAttribute('x', n.w + 8);
-          if (outgoing.has(n.id)) { // a middle node: label above it, so links do not cross the text
+          if (outgoing.has(n.id) && narrow) { /* label lives in the legend list */ }
+          else if (outgoing.has(n.id)) { // a middle node: label above it, so links do not cross the text
             const a = svgEl('tspan', { x: 0, y: -7, class: 'name' });
             a.textContent = narrow ? cut(n.label, 16) : cut(`${n.label}  ${o.format(n.value)}`, chars + 14);
             t.setAttribute('x', 0);
@@ -105,7 +112,7 @@ export function createSankey(host) {
             const b = svgEl('tspan', { x: n.w + 8, dy: '1.25em', class: 'amt' });
             b.textContent = o.format(n.value);
             if (two) t.append(a, b);
-            else { a.textContent = cut(`${n.label}  ${o.format(n.value)}`, chars); t.append(a); }
+            else { a.textContent = narrow ? cut(n.label, chars) : cut(`${n.label}  ${o.format(n.value)}`, chars); t.append(a); }
           } else {
             const a = svgEl('tspan', { x: n.w + 8, y: n.h / 2, dy: '0.35em', class: 'name' });
             a.textContent = cut(`${n.label}  ${o.format(n.value)}`, chars);

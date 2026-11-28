@@ -253,3 +253,8 @@ pre { font: .78rem/1.45 var(--mono); background: var(--field); border: 1px solid
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
+.sk-legend { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 4px 12px; font-size: .8125rem; color: var(--muted); }
+.sk-legend[hidden] { display: none; }
+.sk-legend b { color: var(--ink); font-weight: 650; }
+.sk-legend li { overflow-wrap: anywhere; }
+@media (max-width: 420px) { .rule .row.value > .field:first-child { grid-column: 1 / -1; } }
