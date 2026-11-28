@@ -1,0 +1,80 @@
+﻿<!doctype html>
+<meta charset="utf-8">
+<title>Fin Cascade smoke test</title>
+<!-- Drives the real page in an iframe and prints PASS/FAIL lines. Run with scripts/smoke.ps1. -->
+<iframe id="f" width="1300" height="900" src="../index.html?theme=light"></iframe>
+<pre id="out">running</pre>
+<script>
+  const out = [];
+  const LIMIT = +(new URLSearchParams(location.search).get('n') || 99); // debug aid: stop after N checks
+  const ok = (name, cond) => { out.push((cond ? 'PASS ' : 'FAIL ') + name); if (out.length >= LIMIT) throw new Error('limit'); };
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const errors = [];
+  f.addEventListener('load', async () => {
+    const w = f.contentWindow, d = f.contentDocument;
+    w.addEventListener('error', (e) => errors.push(e.message));
+    w.confirm = () => true; // the app asks before replacing a custom plan
+    const $ = (id) => d.getElementById(id);
+    const fire = (el, type) => el.dispatchEvent(new w.Event(type, { bubbles: true }));
+    try {
+      await wait(300);
+      ok('proof badge shows exact sum', /Every paisa accounted for/.test($('proof').textContent) && /1,50,000\.00/.test($('proof').textContent));
+      ok('sankey has nodes', d.querySelectorAll('.sankey .node').length >= 6);
+      ok('overflow pill drawn', !!d.querySelector('.pill'));
+      // slider
+      $('slider').value = '60000'; fire($('slider'), 'input'); await wait(3000);
+      ok('slider updates input', $('payout').value === '60,000');
+      out.push('debug: ' + $('amount-msg').textContent + ' | ' + $('buckets-hint').textContent + ' | pills=' + d.querySelectorAll('.pill').length);
+      ok('overflow gone at 60k', !d.querySelector('.pill') && /Capped buckets fill up/.test($('buckets-hint').textContent));
+      ok('proof still ok', /accounted for/.test($('proof').textContent));
+      // typed amount incl. paise
+      $('payout').value = '12345.67'; fire($('payout'), 'input'); await wait(3000);
+      ok('paise payout proof', /12,345\.67/.test($('proof').textContent) && /accounted for/.test($('proof').textContent));
+      $('payout').value = 'abc'; fire($('payout'), 'input'); await wait(3000);
+      ok('bad amount flagged, last kept', $('payout').getAttribute('aria-invalid') === 'true' && /12,345\.67/.test($('proof').textContent));
+      // table view
+      $('tab-table').click(); await wait(100);
+      ok('table view has rows', d.querySelectorAll('#view-table tbody tr').length >= 4 && !$('view-table').hidden);
+      $('tab-diagram').click();
+      // editor: bad percent shows an error and keeps last plan
+      const tax = d.querySelector('[data-rule="r-tax"][data-field="pct"]');
+      tax.value = 'zz'; fire(tax, 'input'); await wait(100);
+      ok('field error shown', tax.getAttribute('aria-invalid') === 'true' && $('issues').textContent.includes('cannot run'));
+      tax.value = '12'; fire(tax, 'input'); await wait(100);
+      ok('error cleared', $('issues').textContent === '');
+      // core error with bucket names: spill into itself chain
+      const rent = d.querySelector('[data-rule="r-rent"][data-field="spillTo"]');
+      rent.value = 'r-sip'; fire(rent, 'change'); await wait(100);
+      ok('core error uses names', /Rent/.test($('issues').textContent) && !/r-rent/.test($('issues').textContent));
+      rent.value = ''; fire(rent, 'change'); await wait(100);
+      // add + remove
+      const n0 = d.querySelectorAll('.rule').length;
+      $('add-rule').click(); await wait(100);
+      ok('add rule', d.querySelectorAll('.rule').length === n0 + 1);
+      d.querySelector('[data-card="r-new-bucket"] .acts button:last-child').click(); await wait(100);
+      ok('remove rule', d.querySelectorAll('.rule').length === n0);
+      // JSON tab
+      $('tab-json').click(); await wait(100);
+      ok('json filled', $('json').value.includes('"r-emergency"'));
+      $('json').value = $('json').value.replace('"bps": 1200', '"bps": 99999'); fire($('json'), 'input'); await wait(100);
+      ok('json invalid message', $('json-status').classList.contains('bad'));
+      $('json').value = '{'; fire($('json'), 'input'); await wait(50);
+      ok('json syntax message', /Not valid JSON/.test($('json-status').textContent));
+      // preset + persistence
+      d.querySelectorAll('#presets button')[1].click(); await wait(200);
+      ok('preset loads GST', $('gst-on').checked && d.querySelector('.bucket .name').textContent.length > 0);
+      ok('gst bucket present', [...d.querySelectorAll('.bucket .name')].some((e) => e.textContent === 'GST to pay'));
+      await wait(500);
+      ok('saved to localStorage', !!w.localStorage.getItem('fincascade.v1') && !/\d+n[,}\]]/.test(w.localStorage.getItem('fincascade.v1')));
+      // checklist
+      ok('checklist rows', d.querySelectorAll('#checklist li').length >= 5);
+      // theme
+      $('theme').click(); await wait(50);
+      ok('theme toggles', d.documentElement.dataset.theme === 'dark');
+    } catch (e) { out.push('FAIL exception ' + e.message); }
+    out.push('console errors: ' + errors.length);
+    document.getElementById('out').textContent = 'DONE\n' + out.join('\n');
+  });
+</script>
+
+
