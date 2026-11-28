@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Run MCP server tests on save",
+  "description": "When the MCP server source or tests change, run its spawn-based tests.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/mcp-server/src/**/*.js", "packages/mcp-server/test/**/*.js"]
+  },
+  "then": {
+    "type": "runCommand",
+    "command": "node --test packages/mcp-server/test/mcp.test.js"
+  }
+}

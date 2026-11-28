@@ -1,0 +1,17 @@
+{
+  "mcpServers": {
+    "flowledger": {
+      "command": "node",
+      "args": ["packages/mcp-server/src/server.js"],
+      "env": {},
+      "disabled": false,
+      "autoApprove": [
+        "flowledger_validate",
+        "flowledger_allocate",
+        "flowledger_explain",
+        "flowledger_diff",
+        "flowledger_prove"
+      ]
+    }
+  }
+}

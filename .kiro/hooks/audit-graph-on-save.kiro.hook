@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "name": "Audit flow graph on save",
+  "description": "When a FlowLedger graph JSON is saved, ask the read-only flow-auditor to validate it and prove conservation through the MCP server.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["packages/core/examples/*.json", "**/*.flow.json"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A FlowLedger graph file was just saved. Using the flowledger MCP tools only: run flowledger_validate on it, then flowledger_prove. Reply with one line per tool: pass or the exact error. Do not edit any file."
+  }
+}
