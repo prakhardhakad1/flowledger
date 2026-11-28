@@ -49,7 +49,7 @@ test('initialize, notification (no reply), list', async () => {
   const list = await s.next(2); // second line is the list: the notification produced nothing
   assert.equal(list.id, 2);
   assert.deepEqual(list.result.tools.map((t) => t.name).sort(),
-    ['flowledger_allocate', 'flowledger_diff', 'flowledger_explain', 'flowledger_prove', 'flowledger_validate']);
+    ['flowledger_allocate', 'flowledger_diff', 'flowledger_explain', 'flowledger_headroom', 'flowledger_prove', 'flowledger_validate']);
   for (const t of list.result.tools) assert.equal(t.inputSchema.type, 'object');
   assert.equal(await s.close(), 0);
   assert.equal(s.err, '');
@@ -173,3 +173,24 @@ test('prove: holds, with a numeric equation', async () => {
   await s.close();
 });
 
+
+test('headroom: ok, warn, over, and errors', async () => {
+  const s = session();
+  s.send(call(1, 'flowledger_headroom', { graph: example, spent: { premium: '16000000', cheap: '18000001', reserve: '0' } }));
+  const h = JSON.parse(body(await s.next(1)));
+  const row = Object.fromEntries(h.sinks.map((x) => [x.sink, x]));
+  assert.equal(row.premium.status, 'warn'); // 16M of 20M = 8000 bps
+  assert.equal(row.premium.usedBps, 8000);
+  assert.equal(row.premium.remaining, '4000000');
+  assert.equal(row.cheap.status, 'over');
+  assert.equal(row.cheap.remaining, '-1');
+  assert.equal(row.evals.status, 'ok');
+  assert.deepEqual(h.overSinks, ['cheap']);
+  s.send(call(2, 'flowledger_headroom', { graph: example, spent: { nope: '1' } }));
+  const e = await s.next(2);
+  assert.equal(e.result.isError, true);
+  assert.match(body(e), /unknown sinks: nope/);
+  s.send(call(3, 'flowledger_headroom', { graph: example, spent: { premium: '-5' } }));
+  assert.equal((await s.next(3)).result.isError, true);
+  await s.close();
+});

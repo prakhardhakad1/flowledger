@@ -9,7 +9,8 @@
     "@flowledger/flowledger_allocate",
     "@flowledger/flowledger_explain",
     "@flowledger/flowledger_diff",
-    "@flowledger/flowledger_prove"
+    "@flowledger/flowledger_prove",
+    "@flowledger/flowledger_headroom"
   ],
   "mcpServers": {
     "flowledger": {
@@ -20,3 +21,4 @@
   "includeMcpJson": false,
   "resources": ["file://.kiro/steering/**/*.md"]
 }
+

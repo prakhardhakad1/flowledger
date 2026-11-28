@@ -19,6 +19,7 @@ Kiro picks it up from `.kiro/settings/mcp.json`. The read-only `flow-auditor` ag
 | `flowledger_explain` | `graph`, `inputs?`, `decimals?` | numbered plain-English trace + sink totals |
 | `flowledger_diff` | `graphA`, `graphB`, `inputs?` | per-sink `a`, `b`, `change`, plus unallocated change |
 | `flowledger_prove` | `graph`, `inputs?` | `holds`, the equation `sum(sinks)+unallocated=total`, per-node checks |
+| `flowledger_headroom` | `graph`, `inputs?`, `spent` | per sink allocated, spent, remaining, usedBps, status (ok, warn at 80%, over) |
 
 `graph` is an object or a JSON string. Amounts are decimal strings (BigInt never becomes a JSON number). `inputs` maps a source id to an amount and overrides the node amount.
 
@@ -30,10 +31,11 @@ Errors from the core (`BAD_AMOUNT`, `CYCLE`, ...) come back as a normal tool res
 node --test packages/mcp-server/test/mcp.test.js
 ```
 
-The tests spawn the real server and talk over stdio (9 tests).
+The tests spawn the real server and talk over stdio (10 tests).
 
 ## Limits
 
 - Tools only. No resources, prompts or sampling.
 - Lines over 5 MB are refused.
 - Display amounts in `flowledger_explain` use western grouping and 2 decimals by default.
+

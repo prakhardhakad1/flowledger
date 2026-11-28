@@ -1,0 +1,42 @@
+{
+  "name": "budget-guard",
+  "version": "0.1.0",
+  "displayName": "FlowLedger Budget Guard",
+  "description": "Write your agent credit budget as a FlowLedger graph and see exactly where each credit may go. A page allocates the budget with exact integer math, draws the Sankey and checks spend against each pool. Kiro gets six MCP tools (validate, allocate, explain, diff, prove, headroom) and a skill that checks headroom before large jobs. It does not meter or block credits by itself: spend is entered by you or reported by the agent.",
+  "author": "flowledger",
+  "tags": ["budget", "credits", "flowledger", "mcp", "cost"],
+  "highlights": [
+    "Exact integer allocation in micro-credits: sinks plus unallocated always equal the budget",
+    "Caps with downgrade spill, gates and tiers, as in the FlowLedger core",
+    "Page shows the Sankey, a pool table, the conservation proof and spend headroom",
+    "Six MCP tools run from files inside the app, no install step, no dependencies",
+    "Honest scope: advisory. It never changes or blocks your credit use"
+  ],
+  "defaultEnabled": false,
+  "platform": { "os": ["macos", "linux", "windows"] },
+  "permissions": {
+    "api": ["/api/agents"],
+    "storage": true
+  },
+  "ui": {
+    "entry": "index.mjs",
+    "pages": [
+      { "route": "/apps/budget-guard", "label": "Budget Guard", "icon": "Gauge", "group": "Apps" }
+    ]
+  },
+  "agents": ["agents/budget-guard.json"],
+  "skills": ["skills/budget-guard"],
+  "mcpServers": {
+    "flowledger": {
+      "command": "node",
+      "args": ["vendor/mcp-server/src/server.js"],
+      "disabled": false
+    }
+  },
+  "useCases": [
+    "Set a per-run or per-month credit budget for a team of agents, then ask Kiro whether a pool still has headroom before starting a big job."
+  ],
+  "configuration": [
+    "Enable the app, open Budget Guard, edit the policy graph (amounts are micro-credits, 1 credit = 1,000,000), then enter spend per pool. Ask Kiro to use the budget-guard agent for headroom checks."
+  ]
+}

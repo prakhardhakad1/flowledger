@@ -1,0 +1,22 @@
+{
+  "name": "Agent run budget (micro-credits, 1 credit = 1,000,000)",
+  "nodes": [
+    { "id": "budget", "label": "Run budget", "type": "source", "amount": "50000000" },
+    { "id": "reserve", "label": "Safety reserve", "type": "sink" },
+    { "id": "planner", "label": "Planner", "type": "bucket" },
+    { "id": "planner_llm", "label": "Planner model", "type": "sink" },
+    { "id": "workers", "label": "Workers", "type": "bucket" },
+    { "id": "premium", "label": "Premium model", "type": "sink", "cap": "20000000", "spillTo": "cheap" },
+    { "id": "cheap", "label": "Cheap model", "type": "sink" },
+    { "id": "evals", "label": "Eval runs", "type": "sink" }
+  ],
+  "edges": [
+    { "from": "budget", "to": "reserve", "mode": "percent", "bps": 1000, "tier": 0 },
+    { "from": "budget", "to": "planner", "mode": "fixed", "amount": "5000000", "tier": 1 },
+    { "from": "budget", "to": "workers", "mode": "remainder", "tier": 2 },
+    { "from": "planner", "to": "planner_llm", "mode": "remainder", "tier": 0 },
+    { "from": "workers", "to": "premium", "mode": "percent", "bps": 6000, "tier": 1, "label": "60% premium" },
+    { "from": "workers", "to": "cheap", "mode": "percent", "bps": 4000, "tier": 1, "label": "40% cheap" },
+    { "from": "workers", "to": "evals", "mode": "fixed", "amount": "2000000", "tier": 0, "gate": { "minInflow": "30000000" }, "min": "1000000" }
+  ]
+}

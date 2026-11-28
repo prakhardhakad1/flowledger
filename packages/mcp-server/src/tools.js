@@ -1,5 +1,6 @@
 // Tool definitions. Only the frozen core is imported, by relative path.
-import { parseGraph, allocate, validateGraph, stringify, formatAmount, FlowLedgerError } from '../../core/src/index.js';
+import { headroom } from './headroom.js';
+import { parseAmount, parseGraph, allocate, validateGraph, stringify, formatAmount, FlowLedgerError } from '../../core/src/index.js';
 
 const graphProp = { description: 'FlowLedger graph as an object (or a JSON string). Amounts are decimal strings.', oneOf: [{ type: 'object' }, { type: 'string' }] };
 const inputsProp = { type: 'object', description: 'Map of source node id to amount (decimal string). Omit to use each source node amount.', additionalProperties: { type: ['string', 'integer'] } };
@@ -85,6 +86,17 @@ function prove(args) {
   }, 2);
 }
 
+function headroomTool(args) {
+  const { result } = run(need(args, 'graph'), args.inputs);
+  const spentArg = need(args, 'spent');
+  if (typeof spentArg !== 'object' || Array.isArray(spentArg)) throw new FlowLedgerError('BAD_INPUT', 'spent must be an object of sink id to amount');
+  const spent = {};
+  for (const [k, v] of Object.entries(spentArg)) spent[k] = parseAmount(v, `spent.${k}`);
+  const h = headroom(result.sinks, spent);
+  if (h.unknown.length) throw new FlowLedgerError('BAD_INPUT', `spent names unknown sinks: ${h.unknown.join(', ')}`);
+  return stringify({ total: result.total, unallocated: result.unallocated, sinks: h.sinks, overSinks: h.sinks.filter((s) => s.status === 'over').map((s) => s.sink) }, 2);
+}
+
 export const tools = [
   { name: 'flowledger_validate', description: 'Check a FlowLedger graph. Returns {ok, errors:[{code,message}]}. Does not allocate.',
     inputSchema: { type: 'object', properties: { graph: graphProp }, required: ['graph'] }, run: validate },
@@ -96,4 +108,7 @@ export const tools = [
     inputSchema: { type: 'object', properties: { graphA: graphProp, graphB: graphProp, inputs: inputsProp }, required: ['graphA', 'graphB'] }, run: diff },
   { name: 'flowledger_prove', description: 'Prove conservation: sum(sinks) + unallocated == total, plus a per-node check (inflow = accepted + excess, accepted = out + retained).',
     inputSchema: { type: 'object', properties: { graph: graphProp, inputs: inputsProp }, required: ['graph'] }, run: prove },
+  { name: 'flowledger_headroom', description: 'Budget guard: allocate the graph, then compare spent per sink with what the graph allows. Returns allocated, spent, remaining, usedBps and status (ok, warn at 80%, over) per sink. Errors on unknown sink ids.',
+    inputSchema: { type: 'object', properties: { graph: graphProp, inputs: inputsProp, spent: { type: 'object', description: 'Map of sink id to amount spent so far (decimal string).', additionalProperties: { type: ['string', 'integer'] } } }, required: ['graph', 'spent'] }, run: headroomTool },
 ];
+

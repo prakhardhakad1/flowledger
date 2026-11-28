@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowLedger Budget Guard</title>
+<link rel="stylesheet" href="guard.css">
+</head>
+<body>
+<a class="skip" href="#policy">Skip to policy</a>
+<header class="top">
+  <h1>BUDGET GUARD</h1>
+  <p class="dim">FlowLedger policy for agent credits. Advisory: it does not meter or block anything.</p>
+  <button id="theme" type="button" aria-label="Switch theme">Theme</button>
+</header>
+<main>
+  <section class="panel" aria-labelledby="h-policy">
+    <h2 id="h-policy">Policy graph (micro-credits, 1 credit = 1,000,000)</h2>
+    <label class="sr" for="policy">Policy JSON</label>
+    <textarea id="policy" spellcheck="false" rows="14"></textarea>
+    <div class="row">
+      <button id="run" type="button">Allocate</button>
+      <button id="reset" type="button">Reset to default</button>
+      <output id="status" role="status"></output>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="h-proof">
+    <h2 id="h-proof">Conservation proof</h2>
+    <p id="proof" class="mono" role="status"></p>
+  </section>
+  <section class="panel" aria-labelledby="h-sankey">
+    <h2 id="h-sankey">Where each credit goes</h2>
+    <div id="sankey" class="scroll"></div>
+  </section>
+  <section class="panel" aria-labelledby="h-pools">
+    <h2 id="h-pools">Pools and spend headroom</h2>
+    <p class="dim">Enter credits spent so far in each pool (up to 6 decimals). Warn at 80% used. Over means spent is above the allocation.</p>
+    <div class="scroll"><table id="pools"><thead><tr><th scope="col">Pool</th><th scope="col">Allocated</th><th scope="col">Spent</th><th scope="col">Remaining</th><th scope="col">Used</th><th scope="col">Status</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<script type="module" src="guard.js"></script>
+</body>
+</html>

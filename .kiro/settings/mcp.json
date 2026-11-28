@@ -10,8 +10,10 @@
         "flowledger_allocate",
         "flowledger_explain",
         "flowledger_diff",
-        "flowledger_prove"
+        "flowledger_prove",
+        "flowledger_headroom"
       ]
     }
   }
 }
+
