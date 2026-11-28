@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlowLedger: exact, explainable money flows</title>
+<meta name="description" content="One frozen zero-dependency core. Two apps. A Kiro MCP server. Every flow ends with a proof that the numbers add up.">
+<link rel="stylesheet" href="landing.css">
+</head>
+<body>
+<header class="wrap hero">
+  <p class="eyebrow">Kiroween 2026 · Skeleton Crew</p>
+  <h1>FlowLedger</h1>
+  <p class="lead">Split any amount through rules, caps and overflow. Get an exact answer and a proof that nothing was lost.</p>
+  <p class="core">One core, written once and frozen at tag <code>core-v1</code>. Two different apps built on it without changing a line.</p>
+</header>
+
+<main class="wrap">
+  <section class="cards two" aria-label="Apps">
+    <a class="card big" href="apps/fin-cascade/">
+      <img src="apps/fin-cascade/docs/screenshots/desktop-light.png" alt="Fin Cascade screenshot: a freelancer payout split into tax, rent and savings">
+      <h2>Fin Cascade</h2>
+      <p>Drag a payout slider. Tax, rent and savings buckets fill, then spill over. Amounts in rupees, exact to the paisa.</p>
+      <span class="go">Open the app</span>
+    </a>
+    <a class="card big" href="apps/agent-meter/">
+      <img src="apps/agent-meter/docs/screenshots/desktop-dark-midrun.png" alt="Agent Meter screenshot: AI credit budget streaming through model pools">
+      <h2>Agent Meter</h2>
+      <p>Stream AI tasks through a credit budget. When a pool hits its cap, work downgrades to a cheaper model instead of stopping.</p>
+      <span class="go">Open the app</span>
+    </a>
+  </section>
+
+  <section class="cards one" aria-label="Kiro Crew app">
+    <a class="card wide" href="kirocrew-app/ui/guard.html">
+      <img src="kirocrew-app/docs/guard-light.png" alt="Budget Guard screenshot">
+      <div>
+        <h2>Budget Guard <small>Kiro Crew app</small></h2>
+        <p>The same core inside a Kiro Crew app, with its own agent, skill and MCP server. Edit a budget policy, see headroom per pool.</p>
+        <span class="go">Open the page</span>
+      </div>
+    </a>
+  </section>
+
+  <section class="proof" aria-label="Proof">
+    <h2>The proof</h2>
+    <p class="eq"><code>sum(sinks) + unallocated = total</code></p>
+    <p>Holds on every run, in BigInt, checked by property tests on random graphs.</p>
+    <ul class="stats">
+      <li><b>0</b><span>lines changed in core after the tag</span></li>
+      <li><b>100</b><span>unit tests, all passing</span></li>
+      <li><b>0</b><span>runtime dependencies</span></li>
+      <li><b>6</b><span>MCP tools for Kiro</span></li>
+    </ul>
+  </section>
+
+  <p class="links"><a href="https://github.com/prakhardhakad1/flowledger">Source on GitHub</a> · MIT license</p>
+</main>
+</body>
+</html>
