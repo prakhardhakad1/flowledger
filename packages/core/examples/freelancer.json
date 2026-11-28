@@ -1,0 +1,20 @@
+{
+  "name": "Freelancer month (INR, paise)",
+  "nodes": [
+    { "id": "income", "label": "Client payments", "type": "source", "amount": "15000000" },
+    { "id": "tax", "label": "Tax vault", "type": "sink" },
+    { "id": "rent", "label": "Rent", "type": "sink" },
+    { "id": "bills", "label": "Bills", "type": "sink" },
+    { "id": "emergency", "label": "Emergency fund", "type": "sink", "cap": "2500000", "spillTo": "invest" },
+    { "id": "invest", "label": "Investments", "type": "sink" },
+    { "id": "fun", "label": "Travel fund", "type": "sink" }
+  ],
+  "edges": [
+    { "from": "income", "to": "tax", "mode": "percent", "bps": 1500, "tier": 0, "label": "15% tax" },
+    { "from": "income", "to": "rent", "mode": "fixed", "amount": "2500000", "tier": 1 },
+    { "from": "income", "to": "bills", "mode": "fixed", "amount": "800000", "tier": 1 },
+    { "from": "income", "to": "emergency", "mode": "percent", "bps": 3000, "tier": 2, "label": "30% of the rest" },
+    { "from": "income", "to": "invest", "mode": "remainder", "tier": 3 },
+    { "from": "income", "to": "fun", "mode": "remainder", "tier": 3, "gate": { "minInflow": "10000000" }, "label": "only in a 1 lakh month" }
+  ]
+}
