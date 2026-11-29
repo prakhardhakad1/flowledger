@@ -6,11 +6,11 @@ import { buildGraph } from './policy.js';
 import { fmtMicro, pctNum, pctText } from './units.js';
 import { renderChart, tickFromX } from './ui/chart.js';
 import { h, fill } from './ui/dom.js';
-import { S, save, fmt, unitName, model, addRun, poolColor } from './common.js';
+import { S, save, fmt, model, addRun, poolColor } from './common.js';
 
 const q = new URLSearchParams(location.search);
 let M = model(), t = 0, playing = false, delay = Number(q.get('delay')) || 60, logAll = false, loop = 0;
-const sk = mountSankey($('#flow'), { title: 'Budget to pools', format: (v) => fmt(v), caption: 'Credits flowing from the run budget into each pool' });
+const sk = mountSankey($('#flow'), { title: 'Budget to pools', format: (v) => fmt(v), caption: 'Credits flowing from the run budget into each pool', colorOf: (id) => { const i = (M.P?.pools ?? []).findIndex((p) => id === `spent:${p.id}` || id === `room:${p.id}`); return i >= 0 ? poolColor(i) : undefined; } });
 
 function recompute() {
   M = model();
@@ -29,7 +29,6 @@ function render() {
   $('#run-state').textContent = playing ? 'Live' : t >= N ? 'Run complete' : t > 0 ? 'Paused' : 'Ready';
   const sc = $('#scrub'); sc.max = String(N); sc.value = String(t); sc.setAttribute('aria-valuetext', `task ${t} of ${N}`);
   $('#tickout').textContent = `task ${t} / ${N}`;
-  $('#unit-name').textContent = unitName();
   const sv = $('#saved'), txt = fmt(s.saved < 0n ? 0n : s.saved);
   if (sv.textContent !== txt) { sv.textContent = txt; if (playing) flash(sv); }
   sv.classList.toggle('long', txt.length > 9);

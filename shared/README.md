@@ -30,7 +30,7 @@ After site v2 this surface is **frozen**: apps may use it, not change it. Needs 
 | `nav.js` | Side-effect module. Exports `nav()`, `footer()`. |
 | `ui.js` | `$`, `$$`, `esc`, `BASE`, `url(rel)`, `getTheme()`, `setTheme(t)`, `initTheme()`, `toast(msg, kind?, ms?)`, `copyText(text, label?)`, `codeBlocks(root?)`, `tabs(root)`, `rangeFill(input)`, `raf(fn)`, `sortable(table)`. Event `fl:theme` on `document`. |
 | `motion.js` | `reducedMotion()`, `reveal(root?)`, `countUp(el, to, {duration, format})`, `counters(root?)`, `tick(el)`. |
-| `sankey-frame.js` | `mountSankey(host, { title, format(v, narrow), height?, table?, caption? })` returns `{ render(graph, result), renderNow(graph, result), layout() }`. Wraps the core renderer, colours ribbons by target, adds flowing sparks and a "Show as table" alternative, redraws on resize. Also `fmt.{inr, inrCompact, credits, raw}` and `sumProof(result)` returning `{ ok, lhs, total, sinks, unallocated }` (BigInt). |
+| `sankey-frame.js` | `mountSankey(host, { title, format(v, narrow), height?, table?, caption?, colorOf?(nodeId) })` returns `{ render(graph, result), renderNow(graph, result), layout() }`. Wraps the core renderer, colours ribbons by target, adds flowing sparks and a "Show as table" alternative, redraws on resize. Also `fmt.{inr, inrCompact, credits, raw}` and `sumProof(result)` returning `{ ok, lhs, total, sinks, unallocated }` (BigInt). |
 | `logo.svg` | 32px mark and favicon. |
 
 ## Tokens

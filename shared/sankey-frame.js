@@ -37,9 +37,10 @@ export function mountSankey(host, opts = {}) {
     const layout = layoutSankey(last.graph, last.result, { width: w, height, nodePad: narrow ? 12 : 16 });
     lastLayout = layout;
     if (!layout.links.length) { sk.innerHTML = '<p class="sk-empty">Nothing flows yet. Add an amount to a source.</p>'; if (alt) alt.innerHTML = ''; return; }
-    sk.innerHTML = renderSankeySvg(layout, { title, format: f, font: `${narrow ? 11 : 12}px system-ui, sans-serif` });
+    const pal = layout.nodes.map((n, i) => opts.colorOf?.(n.id) ?? (n.id === '__unallocated' ? '#7A7A7A' : PALETTE[i % PALETTE.length]));
+    sk.innerHTML = renderSankeySvg(layout, { title, format: f, palette: pal, font: `${narrow ? 11 : 12}px system-ui, sans-serif` });
     const links = sk.querySelector('.links');
-    const col = new Map(layout.nodes.map((n, i) => [n.id, n.id === '__unallocated' ? '#7A7A7A' : PALETTE[i % PALETTE.length]]));
+    const col = new Map(layout.nodes.map((n, i) => [n.id, pal[i]]));
     [...links.children].forEach((p, i) => p.setAttribute('stroke', col.get(layout.links[i].to)));
     for (const p of [...links.children]) {
       if (p.hasAttribute('stroke-dasharray')) continue;
