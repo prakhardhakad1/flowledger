@@ -5,6 +5,8 @@ import { buildGraph } from './policy.js';
 import { pctNum } from './units.js';
 import { mountEditor } from './ui/editor.js';
 import { h, fill } from './ui/dom.js';
+// Editing the policy ends an imported-log replay, so the edit is what you see.
+const dropImp = () => { if (S.imp) { S.imp = null; toast('Back to the seeded demo, because you edited the policy'); } };
 import { S, save, fmt, model, addRun, download, slug, poolColor } from './common.js';
 
 const baseline = model();
@@ -44,7 +46,7 @@ function refresh() {
 }
 const ed = mountEditor($('#editor'), {
   get: () => S.obj,
-  set: (o, src) => { S.obj = o; save(); refresh(); ed.renderErrors(); if (src !== 'json') ed.refreshJson(); },
+  set: (o, src) => { S.obj = o; dropImp(); save(); refresh(); ed.renderErrors(); if (src !== 'json') ed.refreshJson(); },
   onEdit: (why) => { if (why === 'json-bad') return; save(); clearTimeout(timer); timer = setTimeout(() => { refresh(); ed.renderErrors(); }, 120); ed.refreshJson(); },
   getState: () => ({ errors: M.errors, warnings: M.warnings }),
 });
@@ -58,7 +60,7 @@ $('#x-file').onchange = async (e) => {
   const file = e.target.files[0]; e.target.value = '';
   if (!file) return;
   if (file.size > 200000) return say('That file is too big for a policy (limit 200 KB).');
-  try { const o = JSON.parse(await file.text()); if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('not an object'); S.obj = o; save(); refresh(); ed.renderAll(); say(M.ok ? `Imported "${file.name}".` : `Imported "${file.name}", but it has errors. See below.`); }
+  try { const o = JSON.parse(await file.text()); if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Error('not an object'); S.obj = o; dropImp(); save(); refresh(); ed.renderAll(); say(M.ok ? `Imported "${file.name}".` : `Imported "${file.name}", but it has errors. See below.`); }
   catch (err) { say('Could not read that file: ' + err.message); toast('Import failed', 'bad'); }
 };
 $('#save-run').onclick = () => { if (!M.ok) return toast('Fix the policy first', 'bad'); addRun(); toast('Saved to history'); };
