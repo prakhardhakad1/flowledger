@@ -40,7 +40,7 @@ body { background: radial-gradient(1100px 520px at 12% -140px, color-mix(in srgb
 .tank { position: relative; border: 1px solid var(--line); border-top: 3px solid var(--c); border-radius: var(--r2); background: var(--surface); padding: var(--s3) var(--s4) var(--s4); display: grid; gap: 8px; transition: border-color var(--t2), box-shadow var(--t2); }
 .tank.spill { border-color: var(--hot); box-shadow: 0 0 0 1px var(--hot), 0 10px 40px -14px var(--hot); }
 .tank.near { border-color: color-mix(in srgb, var(--hot) 60%, var(--line)); }
-.tank-h { display: flex; gap: 8px; align-items: center; }
+.tank-h { display: flex; flex-wrap: wrap; gap: 2px 8px; align-items: center; }
 .tank-h strong { font-size: .98rem; } .tank-h .mdl { margin-left: auto; font: 600 .72rem var(--mono); color: var(--muted); }
 .badge { width: 24px; height: 24px; border-radius: 7px; background: var(--c); color: var(--accent-ink); display: grid; place-items: center; font-weight: 800; font-size: .8rem; flex: none; }
 .vessel { position: relative; height: 130px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); overflow: hidden; }
@@ -163,3 +163,6 @@ html.still .vessel .water::before, html.still .tank.spill .vessel::after { anima
 .byo-errs b { color: var(--text); }
 .byo-d .table-wrap { margin-top: var(--s2); }
 
+[hidden] { display: none !important; }
+/* 390px: charts keep a readable size and scroll sideways instead of shrinking to 4px text */
+@media (max-width: 600px) { .chart { overflow-x: auto; } .chart svg { min-width: 560px; } }
