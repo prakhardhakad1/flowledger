@@ -32,9 +32,9 @@ export function mountSankey(host, opts = {}) {
     if (!last) return;
     const w = Math.max(300, Math.min(1000, Math.round(host.clientWidth - 24)));
     const narrow = w < 560;
-    const height = opts.height ?? (narrow ? 400 : 440);
+    const height = opts.height ?? (narrow ? 560 : 440);
     const f = (v) => format(v, narrow);
-    const layout = layoutSankey(last.graph, last.result, { width: w, height, nodePad: narrow ? 12 : 16 });
+    const layout = layoutSankey(last.graph, last.result, { width: w, height, nodePad: narrow ? 20 : 16 });
     lastLayout = layout;
     if (!layout.links.length) { sk.innerHTML = '<p class="sk-empty">Nothing flows yet. Add an amount to a source.</p>'; if (alt) alt.innerHTML = ''; return; }
     const pal = layout.nodes.map((n, i) => opts.colorOf?.(n.id) ?? (n.id === '__unallocated' ? '#7A7A7A' : PALETTE[i % PALETTE.length]));
@@ -47,6 +47,10 @@ export function mountSankey(host, opts = {}) {
       const s = p.cloneNode(false); s.setAttribute('class', 'spark'); s.setAttribute('aria-hidden', 'true'); links.append(s);
     }
     if (alt) alt.innerHTML = renderSankeyTable(layout, { caption, format: (v) => format(v, false) });
+    if (narrow) { // hide a label that would overprint another; the table below keeps every number
+      const seen = [], texts = [...sk.querySelectorAll('.nodes text')].sort((a, b) => (a.getAttribute('text-anchor') === 'end' ? 0 : 1) - (b.getAttribute('text-anchor') === 'end' ? 0 : 1));
+      for (const t of texts) { const r = t.getBBox(); if (seen.some((s) => r.x < s.x + s.width && s.x < r.x + r.width && r.y < s.y + s.height && s.y < r.y + r.height)) t.style.display = 'none'; else seen.push(r); }
+    }
   };
   const redraw = raf(draw);
   if ('ResizeObserver' in window) { let w0 = 0; new ResizeObserver(() => { const w = host.clientWidth; if (Math.abs(w - w0) > 4) { w0 = w; redraw(); } }).observe(host); }
