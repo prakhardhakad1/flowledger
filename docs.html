@@ -32,9 +32,16 @@ for (const step of result.trace) console.log(step.n, step.why);</pre></div>
       <p class="muted" style="margin-top:var(--s3)">Amounts are <code>BigInt</code> minor units: paise for INR, micro-credits (1 credit = 1,000,000) for token budgets. Never floats. In JSON they are decimal strings.</p>
 
       <h2 id="schema">Graph schema</h2>
-      <div class="code"><span class="tag">json</span><pre>{ "nodes": [{ "id": "income", "type": "source|bucket|sink", "label": "?", "amount": "?source default", "cap": "?", "spillTo": "?needs cap" }],
-  "edges": [{ "id": "?", "from": "income", "to": "tax", "mode": "fixed|percent|remainder",
-              "amount": "?", "bps": 1500, "tier": 0, "cap": "?", "min": "?", "gate": { "minInflow": "?" }, "label": "?" }] }</pre></div>
+      <div class="code"><span class="tag">json (comments added)</span><pre>{ "nodes": [
+    { "id": "income", "type": "source",          // source | bucket | sink
+      "label": "Client payments", "amount": "15000000",
+      "cap": "2500000", "spillTo": "invest" }     // cap and spillTo are optional
+  ],
+  "edges": [
+    { "from": "income", "to": "tax", "mode": "percent",   // fixed | percent | remainder
+      "bps": 1500, "tier": 0,                              // amount for fixed
+      "cap": "...", "min": "...", "gate": { "minInflow": "..." } }
+  ] }</pre></div>
       <ul class="muted">
         <li>Edges are served by <code>tier</code>, low first. In a tier: <code>fixed</code>, then <code>percent</code> of what is left, then <code>remainder</code>.</li>
         <li><code>bps</code> are basis points (10000 = 100%). Percent edges of one node and tier sum to at most 10000.</li>
