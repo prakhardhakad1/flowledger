@@ -28,7 +28,11 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const port = server.address().port;
 
 const checks = [
-  { name: 'fin-cascade', url: `/apps/fin-cascade/index.html`, must: [/Every paisa accounted for/, /<svg[^>]*class="sankey"/, /sk-legend/] },
+  { name: 'fin-cascade', url: `/apps/fin-cascade/index.html`, must: [/Every paisa accounted for/, /<svg[^>]*role="group"/, /sankey-frame/] },
+  { name: 'fin-cascade-planner', url: `/apps/fin-cascade/planner.html`, must: [/What changed/, /no changes/, /Exact: buckets/] },
+  { name: 'fin-cascade-simulator', url: `/apps/fin-cascade/simulator.html`, must: [/all 12 months exact/, /<svg[^>]*role="group"/, /unlock-banner/, /<polyline/] },
+  { name: 'fin-cascade-reports', url: `/apps/fin-cascade/reports.html`, must: [/Coin 1 of 100 went to/, /0 of 7 sent/] },
+  { name: 'fin-cascade-settings', url: `/apps/fin-cascade/settings.html`, must: [/Number format/, /Example: .12,34,567/] },
   { name: 'agent-meter', url: `/apps/agent-meter/index.html`, must: [/\u2713 EXACT/, /<svg[^>]*viewBox/] },
   { name: 'kirocrew-app', url: `/kirocrew-app/ui/guard.html`, must: [/HOLDS:/] },
 ];
@@ -40,6 +44,7 @@ for (const c of checks) {
   try {
     ({ stdout: dom } = await run(browser, ['--headless=new', '--disable-gpu', `--user-data-dir=${prof}`, '--window-size=1200,900', '--virtual-time-budget=6000', '--dump-dom', `http://127.0.0.1:${port}${c.url}`], { timeout: 90000, maxBuffer: 20 * 1024 * 1024 }));
   } catch (e) { dom = ''; console.log(`  ${c.name}: browser error ${e.message.split('\n')[0]}`); }
+  if (process.env.E2E_DUMP === c.name) fs.writeFileSync(process.env.TEMP + "/e2e-dom.html", dom);
   const missing = c.must.filter((re) => !re.test(dom));
   const broken = /BROKEN|Check failed/.test(dom);
   const ok = dom.length > 0 && !missing.length && !broken;

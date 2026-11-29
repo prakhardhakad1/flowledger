@@ -14,10 +14,10 @@ export const SITE = {
     { id: 'fin-cascade', label: 'Fin Cascade', blurb: 'Split a payout into tax, rent and savings', href: 'apps/fin-cascade/',
       pages: [
         { href: 'apps/fin-cascade/', label: 'Dashboard', ready: true },
-        { href: 'apps/fin-cascade/planner.html', label: 'Planner', ready: false },
-        { href: 'apps/fin-cascade/simulator.html', label: 'Simulator', ready: false },
-        { href: 'apps/fin-cascade/reports.html', label: 'Reports', ready: false },
-        { href: 'apps/fin-cascade/settings.html', label: 'Settings', ready: false },
+        { href: 'apps/fin-cascade/planner.html', label: 'Planner', ready: true },
+        { href: 'apps/fin-cascade/simulator.html', label: 'Simulator', ready: true },
+        { href: 'apps/fin-cascade/reports.html', label: 'Reports', ready: true },
+        { href: 'apps/fin-cascade/settings.html', label: 'Settings', ready: true },
       ] },
     { id: 'agent-meter', label: 'Agent Meter', blurb: 'A credit governor for AI agents', href: 'apps/agent-meter/',
       pages: [

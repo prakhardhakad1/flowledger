@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulator: your whole year | Fin Cascade</title>
+<meta name="description" content="Run your plan across 12 uneven months. Watch buckets fill, overflow and unlock your goals.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main" class="fc-main">
+  <div class="wrap">
+    <section class="fc-head">
+      <p class="eyebrow reveal">Fin Cascade &middot; Simulator</p>
+      <h1 class="reveal" style="--i:1">Freelance income is never even. <span class="grad-text">Watch your year play out.</span></h1>
+      <p class="lead reveal" style="--i:2">Twelve months, twelve different payouts, one plan. Press play and watch buckets fill, overflow into each other, and unlock your goal.</p>
+    </section>
+
+    <section class="card" aria-labelledby="in-h">
+      <div class="card-head"><h2 id="in-h">Your year</h2>
+        <div class="seg" id="styles" role="group" aria-label="Income shape"></div></div>
+      <div class="sim-controls">
+        <div>
+          <div class="field" style="max-width:16rem;margin-bottom:var(--s3)"><label for="avg">Average monthly income, &#8377;</label><input class="input mono" id="avg" type="text" inputmode="decimal"></div>
+          <div class="month-inputs" id="months"></div>
+        </div>
+        <div>
+          <h3 style="margin:0 0 var(--s3);font-size:1rem">A goal to unlock</h3>
+          <div class="grid c2" style="gap:var(--s3)">
+            <div class="field"><label for="goal-name">Name</label><input class="input" id="goal-name" type="text" maxlength="30"></div>
+            <div class="field"><label for="goal-amt">Amount, &#8377;</label><input class="input mono" id="goal-amt" type="text" inputmode="decimal"></div>
+          </div>
+          <div class="field" style="margin-top:var(--s3)"><label for="goal-bucket">Saved in</label><select class="input" id="goal-bucket"></select></div>
+          <p class="hint" id="year-note" style="margin-top:var(--s3)"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="scrub-h">
+      <div class="card-head"><h2 id="scrub-h">Play the year</h2><span class="pill" id="sim-proof"></span></div>
+      <div class="scrub">
+        <button class="btn btn-primary" id="play" type="button" aria-pressed="false">&#9654; Play</button>
+        <div><label class="sr-only" for="month">Month</label><input type="range" id="month" min="0" max="11" step="1" value="0" style="width:100%"></div>
+        <div class="month-label" id="month-label" aria-live="polite"></div>
+      </div>
+      <div class="unlock" id="unlock" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="sk-h"><div class="card-head"><h2 id="sk-h">This month's flow</h2><span class="muted num" id="sk-income"></span></div><div id="sankey"></div></section>
+      <section class="card" aria-labelledby="bal-h">
+        <div class="card-head"><h2 id="bal-h">Balances so far</h2></div>
+        <div class="goal-ring" id="goal-ring"></div>
+        <div class="balances" id="balances" style="margin-top:var(--s4)"></div>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="ch-h">
+      <div class="card-head"><h2 id="ch-h">Where each month's income went</h2><span class="hint">Click a month to jump to it.</span></div>
+      <svg id="chart1" class="chart" viewBox="0 0 960 300" role="img" aria-label="Income by type for each month"></svg>
+      <ul class="legend" id="legend1"></ul>
+    </section>
+    <section class="card" aria-labelledby="ch2-h">
+      <div class="card-head"><h2 id="ch2-h">Running balances</h2></div>
+      <svg id="chart2" class="chart" viewBox="0 0 960 300" role="img" aria-label="Running balance of each bucket across the year"></svg>
+      <ul class="legend" id="legend2"></ul>
+    </section>
+    <section class="card" aria-labelledby="tl-h">
+      <div class="card-head"><h2 id="tl-h">Moments that mattered</h2></div>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+  </div>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
+<script type="module" src="js/simulator.js"></script>
+</body>
+</html>

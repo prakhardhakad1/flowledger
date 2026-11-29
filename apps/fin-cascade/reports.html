@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports: checklist, GST and rupee trace | Fin Cascade</title>
+<meta name="description" content="A transfer checklist you can tick off, CSV and print, GST figures, and a trace that shows where each of your next 100 rupees went and why.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main" class="fc-main">
+  <div class="wrap">
+    <section class="fc-head">
+      <p class="eyebrow reveal">Fin Cascade &middot; Reports</p>
+      <h1 class="reveal" style="--i:1">Follow your money, <span class="grad-text">one rupee at a time.</span></h1>
+      <p class="lead reveal" style="--i:2">Pick a payout, tick off the transfers, and click any coin to see why it landed where it did.</p>
+    </section>
+
+    <section class="card" aria-labelledby="src-h">
+      <div class="card-head"><h2 id="src-h">Report for</h2>
+        <div class="row"><label class="sr-only" for="source">Source</label><select class="input" id="source" style="width:auto"></select><span class="num muted" id="src-amount"></span></div></div>
+    </section>
+
+    <section class="card" aria-labelledby="coin-h">
+      <div class="card-head"><h2 id="coin-h">Trace a rupee</h2><span class="hint">Each coin is 1% of the payout, in the order the money flows.</span></div>
+      <div class="coins" id="coins" role="group" aria-label="100 coins, one per percent of the payout"></div>
+      <ul class="legend" id="coin-key"></ul>
+      <div class="coin-detail" id="coin-detail" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" id="chk-card" aria-labelledby="chk-h">
+        <div class="card-head"><h2 id="chk-h">Transfer checklist</h2>
+          <div class="prog"><svg class="ring" viewBox="0 0 64 64" aria-hidden="true"><circle class="bg" cx="32" cy="32" r="26" fill="none" stroke-width="7"/><circle class="fg" id="ring" cx="32" cy="32" r="26" fill="none" stroke-width="7" stroke-linecap="round" transform="rotate(-90 32 32)"/></svg><span class="num" id="prog-txt"></span></div></div>
+        <p class="print-only" id="print-head"></p>
+        <ul class="checklist" id="checklist"></ul>
+        <div class="row no-print" style="margin-top:var(--s4)">
+          <button id="copy" class="btn btn-primary" type="button">Copy checklist</button>
+          <button id="csv" class="btn" type="button">Download CSV</button>
+          <button id="csv-year" class="btn" type="button">12-month CSV</button>
+          <button id="print" class="btn btn-ghost" type="button">Print</button>
+        </div>
+      </section>
+      <section class="card" aria-labelledby="gst-h">
+        <div class="card-head"><h2 id="gst-h">GST</h2></div>
+        <div id="gst"></div>
+        <p class="hint">A planning aid, not tax advice. Rates in the presets are examples.</p>
+      </section>
+    </div>
+
+    <section class="card" aria-labelledby="ex-h">
+      <div class="card-head"><h2 id="ex-h">Explain every step</h2></div>
+      <ol class="explain" id="explain"></ol>
+      <details style="margin-top:var(--s4)"><summary>Show the raw core trace</summary><pre class="code" id="raw" tabindex="0" style="overflow:auto;font:.78rem/1.5 var(--mono);padding:var(--s3)"></pre></details>
+    </section>
+  </div>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
+<script type="module" src="js/reports.js"></script>
+</body>
+</html>

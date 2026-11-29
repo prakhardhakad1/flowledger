@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planner: edit your rules | Fin Cascade</title>
+<meta name="description" content="Edit buckets and rules, load presets, import or export JSON. See what every edit changes before you save it.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main" class="fc-main">
+  <div class="wrap">
+    <section class="fc-head">
+      <p class="eyebrow reveal">Fin Cascade &middot; Planner</p>
+      <h1 class="reveal" style="--i:1">Change a rule. <span class="grad-text">See what it costs you.</span></h1>
+      <p class="lead reveal" style="--i:2">Every edit is checked by the core as you type. The panel on the right shows, bucket by bucket, how this plan differs from the one you opened.</p>
+    </section>
+
+    <section class="card reveal" aria-labelledby="pre-h">
+      <div class="card-head"><h2 id="pre-h">Start from a preset</h2></div>
+      <div class="preset-cards" id="presets"></div>
+    </section>
+
+    <div class="plan-layout">
+      <section class="card" aria-labelledby="plan-h">
+        <div class="card-head"><h2 id="plan-h">Your plan</h2><span class="hint" id="save-state" role="status"></span></div>
+        <div class="plan-meta">
+          <div class="field"><label for="plan-name">Plan name</label><input class="input" id="plan-name" type="text" maxlength="40"></div>
+          <div class="gst-box">
+            <label class="check-inline"><input type="checkbox" id="gst-on"> Payment includes GST</label>
+            <label class="check-inline">Rate % <input class="input" id="gst-rate" type="text" inputmode="decimal" size="4" aria-label="GST rate percent"></label>
+          </div>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Plan editor" style="margin-bottom:var(--s3)">
+          <button role="tab" id="tab-form" aria-controls="pane-form" aria-selected="true" type="button">Form</button>
+          <button role="tab" id="tab-json" aria-controls="pane-json" aria-selected="false" type="button">JSON</button>
+        </div>
+        <div id="issues" class="issues" role="alert"></div>
+        <div id="pane-form" role="tabpanel" aria-labelledby="tab-form">
+          <p class="hint">Steps run in order, 1 first. Inside a step: fixed rupees, then percent, then remainder. Remainder rules share what is left equally.</p>
+          <div id="rules" class="rules"></div>
+          <button id="add-rule" class="btn" type="button">+ Add a bucket</button>
+        </div>
+        <div id="pane-json" role="tabpanel" aria-labelledby="tab-json" hidden>
+          <p class="hint">Amounts are paise as text. Percent is basis points (1500 = 15%). Valid edits apply live.</p>
+          <label class="sr-only" for="json">Plan as JSON</label>
+          <textarea id="json" class="input json" spellcheck="false" rows="18"></textarea>
+          <p id="json-status" class="json-status hint" role="status"></p>
+        </div>
+        <div class="row" style="margin-top:var(--s4)">
+          <button id="export" class="btn" type="button">Export JSON</button>
+          <button id="import" class="btn" type="button">Import JSON</button>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+          <button id="revert" class="btn btn-ghost" type="button">Revert to opened plan</button>
+        </div>
+        <p id="plan-msg" class="hint" role="status"></p>
+      </section>
+
+      <aside class="card sticky" aria-labelledby="diff-h">
+        <div class="card-head"><h2 id="diff-h">What changed</h2><span class="pill" id="diff-pill">no changes</span></div>
+        <div class="field"><label for="preview">Try it on a payout of</label><input class="input mono" id="preview" type="text" inputmode="decimal" autocomplete="off"></div>
+        <div class="pour" id="pour" style="margin-top:var(--s4)" role="img" aria-label="Plan shape"></div>
+        <ul class="pour-key" id="pour-key"></ul>
+        <div class="table-wrap" style="margin-top:var(--s4)"><table class="delta" id="delta"><thead><tr><th>Bucket</th><th class="n">Before</th><th class="n">Now</th><th class="n">Change</th></tr></thead><tbody></tbody></table></div>
+        <p class="hint" id="delta-note"></p>
+      </aside>
+    </div>
+  </div>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
+<script type="module" src="js/planner.js"></script>
+</body>
+</html>
