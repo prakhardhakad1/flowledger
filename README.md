@@ -4,6 +4,8 @@
 
 Kiroween 2026 · Skeleton Crew · MIT
 
+![FlowLedger home: live Sankey with the exact-sum proof](docs/screenshots/hero-v2.png)
+
 ## Live demo
 
 | | |
@@ -29,6 +31,20 @@ Static files only. No build step, no network calls.
 
 Budget Guard (Kiro Crew app): ![Budget Guard](kirocrew-app/docs/guard-light.png)
 
+## What is new in v2
+
+- **Multipage site**: [Home](https://prakhardhakad1.github.io/flowledger/), [How it works](https://prakhardhakad1.github.io/flowledger/how-it-works.html), [Proof](https://prakhardhakad1.github.io/flowledger/proof.html), [Playground](https://prakhardhakad1.github.io/flowledger/playground.html), [Docs](https://prakhardhakad1.github.io/flowledger/docs.html), [Built with Kiro](https://prakhardhakad1.github.io/flowledger/built-with-kiro.html), [Changelog](https://prakhardhakad1.github.io/flowledger/changelog.html), and a custom 404.
+- **Fin Cascade** (5 pages): [Home](https://prakhardhakad1.github.io/flowledger/apps/fin-cascade/), [Simulator](https://prakhardhakad1.github.io/flowledger/apps/fin-cascade/simulator.html), [Planner](https://prakhardhakad1.github.io/flowledger/apps/fin-cascade/planner.html), [Reports](https://prakhardhakad1.github.io/flowledger/apps/fin-cascade/reports.html), [Settings](https://prakhardhakad1.github.io/flowledger/apps/fin-cascade/settings.html).
+- **Agent Meter** (4 pages): [Mission Control](https://prakhardhakad1.github.io/flowledger/apps/agent-meter/), [Policy Studio](https://prakhardhakad1.github.io/flowledger/apps/agent-meter/policy.html), [History](https://prakhardhakad1.github.io/flowledger/apps/agent-meter/history.html), [Reports](https://prakhardhakad1.github.io/flowledger/apps/agent-meter/reports.html).
+- **Bring your own run**: paste or drop a CSV or JSON usage log on Mission Control (or press Load sample). Bad rows are reported by line and skipped. The log replays with and without the governor. Sample: 94 tasks, the ungoverned run hits the budget at task 46, the governed run finishes all 94 and saves 14.78 credits.
+- **Live proof runner**: thousands of random graphs through the real core in a Web Worker, with fail injection.
+- **Shared design system**, dark and light, 390px layouts, first-load "Try this" hints.
+- **Sankey labels fixed**: labels sit on a top layer. A label that collides drops its amount, then hides. The table keeps every number.
+- The core is unchanged: `git diff core-v1 -- packages/core` prints nothing.
+
+## Built with Kiro (v2)
+
+Each v2 piece got a spec under `.kiro/specs/` before code. Steering and hooks ran the core tests and the boundary check on save. Work ran as one reviewed step at a time (plan review, build, QA, polish, publish), and every step ended with a written report and screenshots that were looked at, not only test output.
 ## Why
 
 Money splits go wrong in small ways: a lost paisa from rounding, a capped bucket that silently swallows the rest, a rule order nobody can explain. FlowLedger treats a split as a graph of sources, buckets and sinks. It uses integers only (BigInt), a largest-remainder rule for rounding, and a trace that says why every unit moved. Every run ends with a check you can read: what went out plus what is left equals what came in.
@@ -153,7 +169,7 @@ node tests/e2e/run.mjs
 node packages/mcp-server/scripts/transcript.mjs
 ```
 
-Test counts: core 54, Fin Cascade 19, Agent Meter 13, MCP server 10, Budget Guard 4.
+Test counts (re-run for v2): core 54, Fin Cascade 26, Agent Meter 30, MCP server 10, Budget Guard 4 = 124 unit tests, plus 11 of 11 browser end-to-end checks.
 
 ## Honest limits
 
