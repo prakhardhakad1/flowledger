@@ -1,0 +1,48 @@
+/* FlowLedger design tokens. Frozen API: variable names below. */
+:root {
+  color-scheme: dark;
+  --bg: #0b1210; --bg-2: #0f1916; --surface: #121c19; --surface-2: #17241f; --line: #243630;
+  --text: #e8eee9; --muted: #9db0a6; --faint: #6f8479;
+  --accent: #5fd0a0; --accent-2: #3cc8ff; --accent-ink: #04170f; --hot: #f0a540; --bad: #ff6b7d; --good: #5fd0a0;
+  --glow: 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent), 0 8px 40px -8px color-mix(in srgb, var(--accent) 45%, transparent);
+  --grad: linear-gradient(120deg, var(--accent), var(--accent-2) 55%, var(--hot));
+  --font: system-ui, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --mono: ui-monospace, "Cascadia Code", Consolas, "SF Mono", monospace;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 40px; --s7: 64px;
+  --r1: 8px; --r2: 14px; --r3: 999px;
+  --sh1: 0 1px 2px rgba(0,0,0,.35); --sh2: 0 8px 24px -8px rgba(0,0,0,.5); --sh3: 0 24px 60px -16px rgba(0,0,0,.65);
+  --ease: cubic-bezier(.2,.8,.2,1); --t1: 120ms; --t2: 240ms; --t3: 600ms;
+  --focus: 0 0 0 3px var(--bg), 0 0 0 5px var(--accent);
+  --maxw: 1160px; --navh: 64px;
+  --ribbon-op: .55;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f2e9; --bg-2: #efe9db; --surface: #fffdf8; --surface-2: #f9f4e8; --line: #ddd5c0;
+  --text: #1d2a22; --muted: #4d5f55; --faint: #75857b;
+  --accent: #1f6b4a; --accent-2: #0a6fa8; --accent-ink: #ffffff; --hot: #b86a00; --bad: #b4233a; --good: #1f6b4a;
+  --sh1: 0 1px 2px rgba(60,50,20,.12); --sh2: 0 8px 24px -8px rgba(60,50,20,.22); --sh3: 0 24px 60px -16px rgba(60,50,20,.3);
+  --ribbon-op: .5;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f6f2e9; --bg-2: #efe9db; --surface: #fffdf8; --surface-2: #f9f4e8; --line: #ddd5c0;
+    --text: #1d2a22; --muted: #4d5f55; --faint: #75857b;
+    --accent: #1f6b4a; --accent-2: #0a6fa8; --accent-ink: #ffffff; --hot: #b86a00; --bad: #b4233a; --good: #1f6b4a;
+    --sh1: 0 1px 2px rgba(60,50,20,.12); --sh2: 0 8px 24px -8px rgba(60,50,20,.22); --sh3: 0 24px 60px -16px rgba(60,50,20,.3);
+    --ribbon-op: .5;
+  }
+}
+/* App accents: set data-app on <html> or <body>. Apps may also override --accent directly. */
+[data-app="fin-cascade"] { --accent: #f0a540; --accent-2: #2fbf86; --accent-ink: #1a1203; --hot: #e8c15a; }
+[data-app="agent-meter"] { --accent: #3cc8ff; --accent-2: #8b7bff; --accent-ink: #031722; --hot: #ff5d73; }
+:root[data-theme="light"] [data-app="fin-cascade"], :root[data-theme="light"][data-app="fin-cascade"] { --accent: #9a5b00; --accent-2: #12724f; --accent-ink: #fff; }
+:root[data-theme="light"] [data-app="agent-meter"], :root[data-theme="light"][data-app="agent-meter"] { --accent: #0a6fa8; --accent-2: #5a47d6; --accent-ink: #fff; }
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) [data-app="fin-cascade"] { --accent: #9a5b00; --accent-2: #12724f; --accent-ink: #fff; }
+  :root:not([data-theme="dark"]) [data-app="agent-meter"] { --accent: #0a6fa8; --accent-2: #5a47d6; --accent-ink: #fff; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --t1: 0ms; --t2: 0ms; --t3: 0ms; }
+}

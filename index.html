@@ -3,58 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlowLedger: exact, explainable money flows</title>
-<meta name="description" content="One frozen zero-dependency core. Two apps. A Kiro MCP server. Every flow ends with a proof that the numbers add up.">
-<link rel="stylesheet" href="landing.css">
+<title>FlowLedger: every unit accounted for. Exactly.</title>
+<meta name="description" content="Split any amount through rules, caps and overflow. Get an exact answer and a proof that nothing was lost. Zero-dependency core, two apps, an MCP server.">
+<meta name="theme-color" content="#0b1210">
+<link rel="icon" type="image/svg+xml" href="shared/logo.svg">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/components.css">
+<link rel="stylesheet" href="site/site.css">
+<script>try{var t=localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header class="wrap hero">
-  <p class="eyebrow">Kiroween 2026 · Skeleton Crew</p>
-  <h1>FlowLedger</h1>
-  <p class="lead">Split any amount through rules, caps and overflow. Get an exact answer and a proof that nothing was lost.</p>
-  <p class="core">One core, written once and frozen at tag <code>core-v1</code>. Two different apps built on it without changing a line.</p>
-</header>
-
-<main class="wrap">
-  <section class="cards two" aria-label="Apps">
-    <a class="card big" href="apps/fin-cascade/">
-      <img src="apps/fin-cascade/docs/screenshots/desktop-light.png" alt="Fin Cascade screenshot: a freelancer payout split into tax, rent and savings">
-      <h2>Fin Cascade</h2>
-      <p>Drag a payout slider. Tax, rent and savings buckets fill, then spill over. Amounts in rupees, exact to the paisa.</p>
-      <span class="go">Open the app</span>
-    </a>
-    <a class="card big" href="apps/agent-meter/">
-      <img src="apps/agent-meter/docs/screenshots/desktop-dark-midrun.png" alt="Agent Meter screenshot: AI credit budget streaming through model pools">
-      <h2>Agent Meter</h2>
-      <p>Stream AI tasks through a credit budget. When a pool hits its cap, work downgrades to a cheaper model instead of stopping.</p>
-      <span class="go">Open the app</span>
-    </a>
-  </section>
-
-  <section class="cards one" aria-label="Kiro Crew app">
-    <a class="card wide" href="kirocrew-app/ui/guard.html">
-      <img src="kirocrew-app/docs/guard-light.png" alt="Budget Guard screenshot">
-      <div>
-        <h2>Budget Guard <small>Kiro Crew app</small></h2>
-        <p>The same core inside a Kiro Crew app, with its own agent, skill and MCP server. Edit a budget policy, see headroom per pool.</p>
-        <span class="go">Open the page</span>
+<header id="fl-nav"></header>
+<main id="main">
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow reveal">Kiroween 2026 &middot; Skeleton Crew</p>
+      <h1 class="reveal" style="--i:1">Every unit accounted for.<br><span class="grad-text">Exactly.</span></h1>
+      <p class="lead reveal" style="--i:2">Split any amount through rules, caps and overflow. FlowLedger gives you the answer, the reason for every rupee, and a proof that nothing went missing.</p>
+      <div class="row reveal" style="--i:3">
+        <a class="btn btn-primary" href="playground.html">Open the playground</a>
+        <a class="btn" href="proof.html">Run the proof</a>
+        <a class="btn btn-ghost" href="how-it-works.html">How it works</a>
       </div>
-    </a>
+
+      <div class="hero-stage panel reveal" style="--i:4">
+        <div class="stage-top">
+          <div>
+            <div class="label">Client payments this month</div>
+            <div class="income mono" id="income-out" aria-live="off">&#8377;1,50,000.00</div>
+          </div>
+          <div class="badges">
+            <span class="pill ok" id="sum-badge" role="status" aria-live="off"><span class="dot"></span><span id="sum-text">sum = input</span></span>
+            <span class="pill" id="check-count" title="Number of exact-sum checks run in this tab">0 checks</span>
+          </div>
+        </div>
+        <div class="field slider">
+          <label for="income-range">Drag the amount, or drag the diagram sideways</label>
+          <input id="income-range" type="range" min="0" max="500000" step="1000" value="150000" aria-describedby="range-help">
+          <div class="hint" id="range-help">Tax first, then rent and bills, then savings. Cross &#8377;1,00,000 and the travel fund opens.</div>
+        </div>
+        <div id="hero-sankey" class="drag-surface" role="group" aria-label="Live Sankey diagram of the split"></div>
+      </div>
+    </div>
   </section>
 
-  <section class="proof" aria-label="Proof">
-    <h2>The proof</h2>
-    <p class="eq"><code>sum(sinks) + unallocated = total</code></p>
-    <p>Holds on every run, in BigInt, checked by property tests on random graphs.</p>
-    <ul class="stats">
-      <li><b>0</b><span>lines changed in core after the tag</span></li>
-      <li><b>100</b><span>unit tests, all passing</span></li>
-      <li><b>0</b><span>runtime dependencies</span></li>
-      <li><b>6</b><span>MCP tools for Kiro</span></li>
-    </ul>
+  <section class="section tight">
+    <div class="wrap">
+      <div class="grid c4" id="stats">
+        <div class="stat reveal"><b data-count="100" data-suffix="+">100+</b><span>tests, all passing</span></div>
+        <div class="stat reveal" style="--i:1"><b data-count="7">7</b><span>invariants checked on every random graph</span></div>
+        <div class="stat reveal" style="--i:2"><b data-count="0">0</b><span>runtime dependencies</span></div>
+        <div class="stat reveal" style="--i:3"><b data-count="6">6</b><span>MCP tools for Kiro</span></div>
+      </div>
+    </div>
   </section>
 
-  <p class="links"><a href="https://github.com/prakhardhakad1/flowledger">Source on GitHub</a> · MIT license</p>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow reveal">One core, three ways in</p>
+      <h2 class="reveal">The same frozen engine runs all of it.</h2>
+      <p class="lead reveal">Written once, tagged <code>core-v1</code>, never edited again. Each app below is only a different face on it.</p>
+      <div class="grid c3" style="margin-top:var(--s5)">
+        <a class="card reveal" href="apps/fin-cascade/">
+          <div class="shot"><img data-dark="apps/fin-cascade/docs/screenshots/desktop-dark.png" data-light="apps/fin-cascade/docs/screenshots/desktop-light.png" src="apps/fin-cascade/docs/screenshots/desktop-dark.png" alt="Fin Cascade: a freelancer payout split into tax, rent and savings" loading="lazy"></div>
+          <h3>Fin Cascade</h3>
+          <p class="muted">Drag a payout. Tax, rent and savings fill, then spill over. Exact to the paisa.</p>
+          <span class="go">Open the app</span>
+        </a>
+        <a class="card reveal" style="--i:1" href="apps/agent-meter/">
+          <div class="shot"><img data-dark="apps/agent-meter/docs/screenshots/desktop-dark-midrun.png" data-light="apps/agent-meter/docs/screenshots/desktop-light.png" src="apps/agent-meter/docs/screenshots/desktop-dark-midrun.png" alt="Agent Meter: AI credit budget streaming through model pools" loading="lazy"></div>
+          <h3>Agent Meter</h3>
+          <p class="muted">Stream AI tasks through a credit budget. At a cap, work moves to a cheaper model instead of stopping.</p>
+          <span class="go">Open the app</span>
+        </a>
+        <a class="card reveal" style="--i:2" href="kirocrew-app/ui/guard.html">
+          <div class="shot"><img data-dark="kirocrew-app/docs/guard-dark.png" data-light="kirocrew-app/docs/guard-light.png" src="kirocrew-app/docs/guard-dark.png" alt="Budget Guard: a Kiro Crew app showing headroom per pool" loading="lazy"></div>
+          <h3>Budget Guard</h3>
+          <p class="muted">A Kiro Crew app with its own agent and MCP server. Edit a policy, see headroom per pool.</p>
+          <span class="go">Open the page</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap grid c2 center">
+      <div>
+        <p class="eyebrow reveal">Exact to the paisa</p>
+        <h2 class="reveal">Split &#8377;100.00 three ways. Lose nothing.</h2>
+        <p class="lead reveal">Plain rounding drops a paisa. FlowLedger hands the leftover to the largest remainder, the same way every time, in any input order.</p>
+        <div class="field reveal" style="max-width:20rem">
+          <label for="paise-in">Amount in paise (try 10000, 1, 99999)</label>
+          <input class="input mono" id="paise-in" inputmode="numeric" value="10000" autocomplete="off">
+        </div>
+      </div>
+      <div class="card reveal" id="split-card" aria-live="polite">
+        <div class="split-row naive"><span class="label">Plain rounding</span><span class="mono" id="naive-out"></span></div>
+        <div class="split-row exact"><span class="label">FlowLedger</span><span class="mono" id="exact-out"></span></div>
+        <div class="bars" id="split-bars"></div>
+        <p class="hint" id="split-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="card kiro-band reveal">
+        <div>
+          <p class="eyebrow">Built with Kiro</p>
+          <h2>Specs first. Hooks on every save. An agent that audits.</h2>
+          <p class="lead">Every part began as a spec. Hooks re-run tests and guard the frozen core. An MCP server lets Kiro prove a budget before spending it.</p>
+        </div>
+        <div class="row"><a class="btn btn-primary" href="built-with-kiro.html">See how it was built</a><a class="btn" href="docs.html">Read the docs</a></div>
+      </div>
+    </div>
+  </section>
 </main>
+<footer id="fl-footer"></footer>
+<script type="module" src="shared/nav.js"></script>
+<script type="module" src="site/home.js"></script>
 </body>
 </html>
