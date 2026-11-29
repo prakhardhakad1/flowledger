@@ -8,12 +8,19 @@ Kiroween 2026 · Skeleton Crew · MIT
 
 | | |
 |---|---|
-| Landing page | https://prakhardhakad1.github.io/flowledger/ |
+| Home (live Sankey) | https://prakhardhakad1.github.io/flowledger/ |
+| Proof (in-browser property tests) | https://prakhardhakad1.github.io/flowledger/proof.html |
+| Playground (edit a graph) | https://prakhardhakad1.github.io/flowledger/playground.html |
+| How it works · Docs · Built with Kiro | [how-it-works.html](how-it-works.html) · [docs.html](docs.html) · [built-with-kiro.html](built-with-kiro.html) |
 | Fin Cascade (freelancer payout splitter) | https://prakhardhakad1.github.io/flowledger/apps/fin-cascade/ |
 | Agent Meter (AI credit governor) | https://prakhardhakad1.github.io/flowledger/apps/agent-meter/ |
 | Budget Guard (Kiro Crew app page) | https://prakhardhakad1.github.io/flowledger/kirocrew-app/ui/guard.html |
 
 Static files only. No build step, no network calls.
+
+| Home | Proof |
+|---|---|
+| ![Home](docs/screenshots/site/index-desktop-dark.png) | ![Proof](docs/screenshots/site/proof-desktop-dark.png) |
 
 | Fin Cascade | Agent Meter |
 |---|---|
