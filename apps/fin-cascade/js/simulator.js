@@ -59,7 +59,7 @@ function drawMonth(animate) {
     const r = plan.plan.rules.find((x) => x.id === b.id), cap = r?.target ? BigInt(r.target) : S.balances[b.id] || 1n;
     const w = Number((bal(b.id) * 1000n) / (cap > 0n ? cap : 1n)) / 10;
     const bar = h('i', { style: `width:${Math.min(100, w)}%` });
-    return h('div', { class: `bal k-${b.kind}` }, h('span', null, b.label, r?.target ? h('span', { class: 'faint' }, ` / ${compact(BigInt(r.target))}`) : ''), h('div', { class: 'bar', role: 'img', 'aria-label': `${b.label} balance ${fmt(bal(b.id))}` }, bar), h('span', { class: 'v' }, fmt(bal(b.id))));
+    return h('div', { class: `bal k-${b.kind}` }, h('span', null, b.label, r?.target ? h('span', { class: 'faint' }, ` / ${compact(BigInt(r.target))}${r.saved ? ` (started ${compact(BigInt(r.saved))})` : ''}`) : ''), h('div', { class: 'bar', role: 'img', 'aria-label': `${b.label} balance ${fmt(bal(b.id))}` }, bar), h('span', { class: 'v' }, fmt(bal(b.id))));
   }));
   void scale;
   // goal ring

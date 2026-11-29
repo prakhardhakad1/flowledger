@@ -44,7 +44,7 @@ export function simulate(plan, incomes, goal = null) {
       const r = rules.find((x) => x.id === b.id);
       if (r?.target !== undefined && !wasFull.has(r.id) && BigInt(r.saved ?? '0') + b.accepted >= BigInt(r.target)) {
         wasFull.add(r.id);
-        events.push({ month: i, kind: 'filled', id: b.id, text: `${b.label} reached its ${fmt(BigInt(r.target))} target.${b.spillTo ? ' New money now overflows onward.' : ''}` });
+        events.push({ month: i, kind: 'filled', id: b.id, text: `${b.label} reached its ${fmt(BigInt(r.target))} target. It started the year at ${fmt(BigInt(r.saved ?? '0'))}, so ${fmt(b.accepted)} filled it${b.excess > 0n ? ` and ${fmt(b.excess)} ${b.spillTo ? 'overflowed onward' : 'stayed unallocated'}` : ''}.` });
       }
     }
     if (v.impact.billsShort > 0n) events.push({ month: i, kind: 'short', id: '', text: `Bills were short by ${fmt(v.impact.billsShort)}.` });
