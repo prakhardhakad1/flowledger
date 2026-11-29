@@ -2,7 +2,8 @@
 import { stringify } from '../../../packages/core/src/index.js';
 import { analyze } from './plan.js';
 
-const KEY = 'fincascade.v1';
+const KEY = 'fl2:fin:plan';
+const OLD_KEY = 'fincascade.v1'; // v1 single-page app; read once, then saved under KEY
 const FORMAT = 'fin-cascade-plan';
 
 /** @param {import('./plan.js').Plan} plan @param {bigint} payout */
@@ -34,7 +35,7 @@ export function saveState(store, plan, payout, theme) {
 /** @param {Storage|undefined} store @returns {{plan,payout,theme}|null} */
 export function loadState(store) {
   try {
-    const raw = store?.getItem(KEY);
+    const raw = store?.getItem(KEY) ?? store?.getItem(OLD_KEY);
     if (!raw) return null;
     const r = importText(raw);
     if (!r.ok) return null;
@@ -43,4 +44,4 @@ export function loadState(store) {
   } catch { return null; }
 }
 
-export function clearState(store) { try { store?.removeItem(KEY); } catch { /* ignore */ } }
+export function clearState(store) { try { store?.removeItem(KEY); store?.removeItem(OLD_KEY); } catch { /* ignore */ } }

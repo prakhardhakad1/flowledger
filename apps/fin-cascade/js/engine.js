@@ -5,7 +5,7 @@ import { fmt, pctOf } from './money.js';
 
 /**
  * @typedef {{id:string,label:string,kind:string,step:number,amount:bigint,accepted:bigint,excess:bigint,spilled:bigint,spillTo:string|null,spillIn:bigint,target:bigint|null,saved:bigint,fillPct:number,full:boolean}} Bucket
- * @typedef {{n:number,tag:string,tone:string,text:string}} ExplainLine
+ * @typedef {{n:number,tag:string,tone:string,text:string,id:string,to?:string}} ExplainLine
  */
 
 const sum = (xs) => xs.reduce((a, b) => a + b, 0n);
@@ -72,7 +72,7 @@ function explain(plan, graph, result, label) {
   const out = [];
   for (const t of result.trace) {
     const rule = t.edge ? rules.get(t.edge.replace(/^e-/, '')) : undefined;
-    const L = (tag, tone, text) => out.push({ n: t.n, tag, tone, text });
+    const L = (tag, tone, text) => out.push({ n: t.n, tag, tone, text, id: (rule?.id ?? (t.kind === 'edge' ? GST_VAULT : t.node)), to: t.kind === 'spill' ? graph.nodes.find((x) => x.id === t.node)?.spillTo : undefined });
     if (t.kind === 'input') {
       left.set(t.node, t.amount);
       L('Start', 'start', t.node === 'gst' ? `${fmt(t.amount)} of the payment is GST you collected for the government.` : t.node === 'income' && plan.gst.enabled ? `${fmt(t.amount)} is left to route after taking out GST.` : `${fmt(t.amount)} arrives and is ready to route.`);

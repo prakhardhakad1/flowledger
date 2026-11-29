@@ -1,6 +1,9 @@
 // Rupee text <-> paise BigInt. No Number is used for money.
 import { formatAmount } from '../../../packages/core/src/index.js';
 
+/** Display setting: 'indian' (lakh/crore grouping) or 'western'. The Settings page changes it. */
+export const config = { grouping: 'indian' };
+
 /**
  * Parse rupee text like "1,50,000", "₹18000.5" or "0.05" into paise.
  * @param {string} text
@@ -42,12 +45,12 @@ export function paiseToText(p) {
 /** Display: ₹1,50,000 (whole rupees) or ₹1,50,000.50. @param {bigint} p */
 export function fmt(p) {
   return p % 100n === 0n
-    ? formatAmount(p / 100n, { decimals: 0, grouping: 'indian', symbol: '\u20B9' })
-    : formatAmount(p, { decimals: 2, grouping: 'indian', symbol: '\u20B9' });
+    ? formatAmount(p / 100n, { decimals: 0, grouping: config.grouping, symbol: '\u20B9' })
+    : formatAmount(p, { decimals: 2, grouping: config.grouping, symbol: '\u20B9' });
 }
 
 /** Always two decimals, for proofs. @param {bigint} p */
-export const fmtExact = (p) => formatAmount(p, { decimals: 2, grouping: 'indian', symbol: '\u20B9' });
+export const fmtExact = (p) => formatAmount(p, { decimals: 2, grouping: config.grouping, symbol: '\u20B9' });
 
 /** Share of total as text with one decimal, integer math. @param {bigint} part @param {bigint} total */
 export function pctOf(part, total) {

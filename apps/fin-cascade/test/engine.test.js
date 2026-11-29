@@ -107,6 +107,9 @@ test('localStorage save/load, corrupt data falls back to null', () => {
   assert.deepEqual(s.plan, PRESETS[1].plan);
   assert.equal(s.payout, R(5));
   assert.equal(s.theme, 'dark');
-  mem.set('fincascade.v1', '{"oops');
+  mem.set('fl2:fin:plan', '{"oops');
   assert.equal(loadState(store), null);
+  mem.delete('fl2:fin:plan'); // a v1 save is still read once
+  mem.set('fincascade.v1', exportText(PRESETS[2].plan, R(7)));
+  assert.equal(loadState(store).payout, R(7));
 });
