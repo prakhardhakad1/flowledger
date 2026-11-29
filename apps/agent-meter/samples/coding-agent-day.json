@@ -1,0 +1,658 @@
+[
+ {
+  "timestamp": "2026-11-27T04:03:50Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 11082,
+  "output_tokens": 2352,
+  "credits": "0.0183"
+ },
+ {
+  "timestamp": "2026-11-27T04:16:58Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 24711,
+  "output_tokens": 3351,
+  "credits": "0.0332"
+ },
+ {
+  "timestamp": "2026-11-27T04:26:34Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 4868,
+  "output_tokens": 3755,
+  "credits": "0.0189"
+ },
+ {
+  "timestamp": "2026-11-27T04:38:14Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 6974,
+  "output_tokens": 2480,
+  "credits": "0.0155"
+ },
+ {
+  "timestamp": "2026-11-27T04:40:44Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 17570,
+  "output_tokens": 1710,
+  "credits": "0.0209"
+ },
+ {
+  "timestamp": "2026-11-27T04:51:29Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 28643,
+  "output_tokens": 3366,
+  "credits": "0.0364"
+ },
+ {
+  "timestamp": "2026-11-27T04:58:53Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 20669,
+  "output_tokens": 3228,
+  "credits": "0.0294"
+ },
+ {
+  "timestamp": "2026-11-27T05:00:30Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 10477,
+  "output_tokens": 1837,
+  "credits": "0.0157"
+ },
+ {
+  "timestamp": "2026-11-27T05:04:19Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 24338,
+  "output_tokens": 2688,
+  "credits": "0.0302"
+ },
+ {
+  "timestamp": "2026-11-27T05:06:09Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 21808,
+  "output_tokens": 3208,
+  "credits": "0.0303"
+ },
+ {
+  "timestamp": "2026-11-27T05:18:44Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 7150,
+  "output_tokens": 958,
+  "credits": "0.0096"
+ },
+ {
+  "timestamp": "2026-11-27T05:24:44Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 13678,
+  "output_tokens": 918,
+  "credits": "0.0146"
+ },
+ {
+  "timestamp": "2026-11-27T05:31:07Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 23027,
+  "output_tokens": 3557,
+  "credits": "0.0326"
+ },
+ {
+  "timestamp": "2026-11-27T05:40:58Z",
+  "agent": "chat",
+  "model": "claude-sonnet-4",
+  "input_tokens": 16595,
+  "output_tokens": 3221,
+  "credits": "0.0262"
+ },
+ {
+  "timestamp": "2026-11-27T05:41:46Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 2177,
+  "output_tokens": 198,
+  "credits": "0.0004"
+ },
+ {
+  "timestamp": "2026-11-27T05:43:46Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 8809,
+  "output_tokens": 119,
+  "credits": "0.0014"
+ },
+ {
+  "timestamp": "2026-11-27T05:45:50Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 5265,
+  "output_tokens": 539,
+  "credits": "0.0011"
+ },
+ {
+  "timestamp": "2026-11-27T05:47:42Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 7889,
+  "output_tokens": 436,
+  "credits": "0.0014"
+ },
+ {
+  "timestamp": "2026-11-27T05:48:31Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 5464,
+  "output_tokens": 127,
+  "credits": "0.0009"
+ },
+ {
+  "timestamp": "2026-11-27T05:52:29Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 6243,
+  "output_tokens": 608,
+  "credits": "0.0013"
+ },
+ {
+  "timestamp": "2026-11-27T05:56:15Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 3138,
+  "output_tokens": 536,
+  "credits": "0.0008"
+ },
+ {
+  "timestamp": "2026-11-27T05:57:34Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 5068,
+  "output_tokens": 127,
+  "credits": "0.0008"
+ },
+ {
+  "timestamp": "2026-11-27T06:01:39Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 5563,
+  "output_tokens": 328,
+  "credits": "0.0010"
+ },
+ {
+  "timestamp": "2026-11-27T06:04:11Z",
+  "agent": "autocomplete",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 2956,
+  "output_tokens": 361,
+  "credits": "0.0007"
+ },
+ {
+  "timestamp": "2026-11-27T07:04:55Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 201445,
+  "output_tokens": 10159,
+  "credits": "0.7567"
+ },
+ {
+  "timestamp": "2026-11-27T07:16:32Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 152496,
+  "output_tokens": 6725,
+  "credits": "0.5584"
+ },
+ {
+  "timestamp": "2026-11-27T07:23:57Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 207155,
+  "output_tokens": 26296,
+  "credits": "1.0159"
+ },
+ {
+  "timestamp": "2026-11-27T07:27:39Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 118447,
+  "output_tokens": 11377,
+  "credits": "0.5260"
+ },
+ {
+  "timestamp": "2026-11-27T07:29:56Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 159634,
+  "output_tokens": 19517,
+  "credits": "0.7717"
+ },
+ {
+  "timestamp": "2026-11-27T07:36:34Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 166174,
+  "output_tokens": 17298,
+  "credits": "0.7580"
+ },
+ {
+  "timestamp": "2026-11-27T07:45:27Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 125253,
+  "output_tokens": 18962,
+  "credits": "0.6602"
+ },
+ {
+  "timestamp": "2026-11-27T07:50:17Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 168999,
+  "output_tokens": 8366,
+  "credits": "0.6325"
+ },
+ {
+  "timestamp": "2026-11-27T07:56:30Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 93198,
+  "output_tokens": 8024,
+  "credits": "0.4000"
+ },
+ {
+  "timestamp": "2026-11-27T08:05:42Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 181636,
+  "output_tokens": 10108,
+  "credits": "0.6965"
+ },
+ {
+  "timestamp": "2026-11-27T08:17:10Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 106779,
+  "output_tokens": 20326,
+  "credits": "0.6252"
+ },
+ {
+  "timestamp": "2026-11-27T08:25:50Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 58231,
+  "output_tokens": 9070,
+  "credits": "0.3107"
+ },
+ {
+  "timestamp": "2026-11-27T08:35:18Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 258699,
+  "output_tokens": 5909,
+  "credits": "0.8647"
+ },
+ {
+  "timestamp": "2026-11-27T08:46:18Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 54260,
+  "output_tokens": 15517,
+  "credits": "0.3955"
+ },
+ {
+  "timestamp": "2026-11-27T08:51:22Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 167222,
+  "output_tokens": 6880,
+  "credits": "0.6049"
+ },
+ {
+  "timestamp": "2026-11-27T08:53:53Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 103970,
+  "output_tokens": 16392,
+  "credits": "0.5578"
+ },
+ {
+  "timestamp": "2026-11-27T08:56:57Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 123830,
+  "output_tokens": 8343,
+  "credits": "0.4966"
+ },
+ {
+  "timestamp": "2026-11-27T09:06:41Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 137713,
+  "output_tokens": 8435,
+  "credits": "0.5397"
+ },
+ {
+  "timestamp": "2026-11-27T09:15:02Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 223845,
+  "output_tokens": 7883,
+  "credits": "0.7898"
+ },
+ {
+  "timestamp": "2026-11-27T09:19:46Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 154661,
+  "output_tokens": 13537,
+  "credits": "0.6670"
+ },
+ {
+  "timestamp": "2026-11-27T09:29:41Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 64319,
+  "output_tokens": 16808,
+  "credits": "0.4451"
+ },
+ {
+  "timestamp": "2026-11-27T09:31:27Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 245837,
+  "output_tokens": 26463,
+  "credits": "1.1345"
+ },
+ {
+  "timestamp": "2026-11-27T09:41:23Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 167008,
+  "output_tokens": 22523,
+  "credits": "0.8389"
+ },
+ {
+  "timestamp": "2026-11-27T09:51:39Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 81615,
+  "output_tokens": 7371,
+  "credits": "0.3554"
+ },
+ {
+  "timestamp": "2026-11-27T09:56:08Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 125188,
+  "output_tokens": 15739,
+  "credits": "0.6116"
+ },
+ {
+  "timestamp": "2026-11-27T09:59:29Z",
+  "agent": "agent-mode",
+  "model": "claude-sonnet-4.5",
+  "input_tokens": 109240,
+  "output_tokens": 20728,
+  "credits": "0.6386"
+ },
+ {
+  "timestamp": "2026-11-27T10:04:22Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 61936,
+  "output_tokens": 984,
+  "credits": "0.0535"
+ },
+ {
+  "timestamp": "2026-11-27T10:11:15Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 53697,
+  "output_tokens": 4945,
+  "credits": "0.0627"
+ },
+ {
+  "timestamp": "2026-11-27T10:14:40Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 58204,
+  "output_tokens": 1941,
+  "credits": "0.0543"
+ },
+ {
+  "timestamp": "2026-11-27T10:18:50Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 77231,
+  "output_tokens": 2241,
+  "credits": "0.0707"
+ },
+ {
+  "timestamp": "2026-11-27T10:22:22Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 99977,
+  "output_tokens": 4544,
+  "credits": "0.0982"
+ },
+ {
+  "timestamp": "2026-11-27T10:27:47Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 40744,
+  "output_tokens": 1078,
+  "credits": "0.0369"
+ },
+ {
+  "timestamp": "2026-11-27T10:31:07Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 57605,
+  "output_tokens": 4542,
+  "credits": "0.0643"
+ },
+ {
+  "timestamp": "2026-11-27T10:34:12Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 28817,
+  "output_tokens": 2751,
+  "credits": "0.0341"
+ },
+ {
+  "timestamp": "2026-11-27T10:37:06Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 42043,
+  "output_tokens": 1480,
+  "credits": "0.0396"
+ },
+ {
+  "timestamp": "2026-11-27T10:38:25Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 30472,
+  "output_tokens": 4366,
+  "credits": "0.0418"
+ },
+ {
+  "timestamp": "2026-11-27T10:42:22Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 19470,
+  "output_tokens": 3601,
+  "credits": "0.0300"
+ },
+ {
+  "timestamp": "2026-11-27T10:43:54Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 17157,
+  "output_tokens": 4816,
+  "credits": "0.0330"
+ },
+ {
+  "timestamp": "2026-11-27T10:47:58Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 15433,
+  "output_tokens": 5088,
+  "credits": "0.0327"
+ },
+ {
+  "timestamp": "2026-11-27T10:52:12Z",
+  "agent": "test-runner",
+  "model": "claude-sonnet-4",
+  "input_tokens": 18232,
+  "output_tokens": 1150,
+  "credits": "0.0192"
+ },
+ {
+  "timestamp": "2026-11-27T11:04:04Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 49454,
+  "output_tokens": 8857,
+  "credits": "0.0750"
+ },
+ {
+  "timestamp": "2026-11-27T11:08:47Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 38259,
+  "output_tokens": 3975,
+  "credits": "0.0465"
+ },
+ {
+  "timestamp": "2026-11-27T11:11:11Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 47229,
+  "output_tokens": 2737,
+  "credits": "0.0487"
+ },
+ {
+  "timestamp": "2026-11-27T11:17:20Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 31190,
+  "output_tokens": 2250,
+  "credits": "0.0340"
+ },
+ {
+  "timestamp": "2026-11-27T11:21:12Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 44736,
+  "output_tokens": 5623,
+  "credits": "0.0583"
+ },
+ {
+  "timestamp": "2026-11-27T11:25:41Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 53752,
+  "output_tokens": 4664,
+  "credits": "0.0617"
+ },
+ {
+  "timestamp": "2026-11-27T11:31:37Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 64269,
+  "output_tokens": 5029,
+  "credits": "0.0715"
+ },
+ {
+  "timestamp": "2026-11-27T11:37:42Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 15708,
+  "output_tokens": 4322,
+  "credits": "0.0299"
+ },
+ {
+  "timestamp": "2026-11-27T11:39:36Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 26014,
+  "output_tokens": 4294,
+  "credits": "0.0380"
+ },
+ {
+  "timestamp": "2026-11-27T11:44:48Z",
+  "agent": "pr-review",
+  "model": "claude-sonnet-4",
+  "input_tokens": 48796,
+  "output_tokens": 8035,
+  "credits": "0.0712"
+ },
+ {
+  "timestamp": "2026-11-27T11:48:05Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 7267,
+  "output_tokens": 539,
+  "credits": "0.0014"
+ },
+ {
+  "timestamp": "2026-11-27T11:50:44Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 8563,
+  "output_tokens": 556,
+  "credits": "0.0016"
+ },
+ {
+  "timestamp": "2026-11-27T11:52:30Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 3188,
+  "output_tokens": 615,
+  "credits": "0.0008"
+ },
+ {
+  "timestamp": "2026-11-27T11:54:57Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 10371,
+  "output_tokens": 739,
+  "credits": "0.0020"
+ },
+ {
+  "timestamp": "2026-11-27T11:56:28Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 7568,
+  "output_tokens": 836,
+  "credits": "0.0016"
+ },
+ {
+  "timestamp": "2026-11-27T11:57:56Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 4160,
+  "output_tokens": 854,
+  "credits": "0.0011"
+ },
+ {
+  "timestamp": "2026-11-27T11:59:14Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 10971,
+  "output_tokens": 246,
+  "credits": "0.0018"
+ },
+ {
+  "timestamp": "2026-11-27T12:01:38Z",
+  "agent": "commit-message",
+  "model": "claude-haiku-4.5",
+  "input_tokens": 9932,
+  "output_tokens": 313,
+  "credits": "0.0017"
+ }
+]

@@ -3,6 +3,7 @@
 import { parsePolicy, reserveOf } from './policy.js';
 import { genTasks, runGoverned, runUngoverned, summarize } from './sim.js';
 import { PRESETS } from './presets.js';
+import { deserializeTasks } from './logimport.js';
 
 export const MAX_RUNS = 12;
 const KEY = 'fl2:am:runs';
@@ -16,7 +17,8 @@ export function makeRecord(policy, seed, ts, name) {
 export function evaluate(rec) {
   const r = parsePolicy(rec.policy);
   if (!r.policy) return null;
-  const P = r.policy, tasks = genTasks(P, rec.seed);
+  const P = r.policy, tasks = rec.tasks ? deserializeTasks(rec.tasks, P) : genTasks(P, rec.seed);
+  if (!tasks.length) return null;
   const frames = runGoverned(P, tasks), ungov = runUngoverned(P, tasks);
   const N = tasks.length, sum = summarize(P, frames, ungov, N);
   return { policy: P, tasks, frames, ungov, N, sum, spentByPool: frames[N].spent, reserve: reserveOf(P), proofOk: frames.every((f) => f.proof.ok) };
