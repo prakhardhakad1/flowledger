@@ -1,101 +1,98 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-app="agent-meter">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Meter: live credit budget governor for multi-agent AI</title>
-<meta name="description" content="Stream an AI agent run, watch every pool burn credits, and see downgrades keep the run alive. Exact micro-credit math on the FlowLedger core.">
-<meta name="color-scheme" content="dark light">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b0f14'/%3E%3Cpath d='M5 22a11 11 0 0122 0' fill='none' stroke='%2356B4E9' stroke-width='3'/%3E%3Cpath d='M16 22l6-9' stroke='%23E69F00' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/styles.css">
+<title>Mission Control: a live credit governor for AI agents | Agent Meter</title>
+<meta name="description" content="Watch a seeded multi-agent run burn credits live. When a pool hits its cap, the work spills into a cheaper pool instead of stopping. The sum stays exact.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to the meter</a>
-<header class="top">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 22a11 11 0 0122 0" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22l6-9" stroke="var(--p1)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22" r="2.4" fill="var(--p1)"/></svg>
-    <div><h1>AGENT METER</h1><p class="tag">Credit governor for multi-agent runs</p></div>
-  </div>
-  <div class="top-r">
-    <button type="button" id="units" class="chip btn-chip" aria-pressed="false" title="Switch the display between credits and exact micro-credits">Unit: <span id="unit-name">credits</span></button>
-    <button type="button" id="theme" class="chip btn-chip" aria-label="Switch theme">Light</button>
-  </div>
-</header>
+<header id="fl-nav"></header>
+<main id="main" class="am-main">
+  <div class="wrap">
+    <section class="am-head">
+      <p class="eyebrow reveal">Agent Meter &middot; Mission Control</p>
+      <h1 class="reveal" style="--i:1">Agents never <span class="grad-text">run out of road.</span></h1>
+      <p class="lead reveal" style="--i:2">A seeded multi-agent run, streaming live. When a pool hits its cap, the next task spills into a cheaper pool instead of stopping. Every tick, the sum stays exact.</p>
+    </section>
 
-<main id="main">
-  <section class="panel transport" aria-label="Run controls">
-    <div class="tr-btns" role="group" aria-label="Transport">
-      <button type="button" id="reset" class="btn ic" title="Reset to tick 0" aria-label="Reset to tick 0">&#9198;</button>
-      <button type="button" id="back" class="btn ic" title="Step back (Left arrow)" aria-label="Step back one task">&#9664;</button>
-      <button type="button" id="play" class="btn primary" aria-pressed="false" title="Play or pause (Space)"><span id="play-ic" aria-hidden="true">&#9654;</span> <span id="play-tx">Simulate run</span></button>
-      <button type="button" id="step" class="btn ic" title="Step forward (Right arrow)" aria-label="Step forward one task">&#9654;&#10074;</button>
-    </div>
-    <div class="scrub">
-      <label for="scrub" class="sr">Scrub the run</label>
-      <input id="scrub" type="range" min="0" max="120" value="0" step="1">
-      <output id="tickout" class="mono" for="scrub">task 0 / 120</output>
-    </div>
-    <div class="tr-opts">
-      <label class="fl">Speed
-        <select id="speed"><option value="300">1x</option><option value="150">2x</option><option value="60" selected>5x</option><option value="20">15x</option><option value="6">50x</option></select>
-      </label>
-      <label class="fl">Seed
-        <span class="seedbox"><input id="seed" class="mono" type="text" value="kiroween" size="10" maxlength="24" autocomplete="off" spellcheck="false"><button type="button" id="dice" class="btn ic" title="Random seed" aria-label="Pick a random seed">&#9856;</button></span>
-      </label>
-    </div>
-  </section>
-
-  <section class="hero" aria-label="Before and after">
-    <div class="panel saved" aria-live="off">
-      <p class="eyebrow">Credits saved by the governor</p>
-      <p class="big mono" id="saved">0.00</p>
-      <p class="sub" id="saved-sub">Press play to stream the run.</p>
-      <div class="kpis" id="kpis"></div>
-    </div>
-    <div class="panel cmp" id="cmp"></div>
-  </section>
-
-  <section class="live" aria-label="Live meters">
-    <div class="panel meters"><h2>Pools</h2><div id="meters" class="mlist"></div></div>
-    <div class="panel flow">
-      <div class="flow-h"><h2>Where the budget goes</h2>
-        <div class="seg" role="group" aria-label="Diagram or table"><button type="button" class="segb" id="v-dia" aria-pressed="true">Diagram</button><button type="button" class="segb" id="v-tab" aria-pressed="false">Table</button></div>
+    <section class="hero" aria-labelledby="saved-lab">
+      <div>
+        <div class="saved-lab" id="saved-lab">Credits saved by the governor</div>
+        <div class="saved" id="saved" aria-live="off">0.00</div>
+        <p class="saved-sub" id="saved-sub"></p>
+        <p style="margin:var(--s3) 0 0"><span class="pill live"><span class="dot"></span><span id="run-state">Ready</span></span> <span class="muted num" id="unit-name"></span></p>
       </div>
-      <div id="proof" class="proof" role="status"></div>
-      <div id="flow" class="flowbox"></div>
-      <p class="legend" aria-hidden="true"><span class="lg solid"></span> spent <span class="lg room"></span> headroom <span class="lg spill"></span> downgrade spillway</p>
-    </div>
-    <div class="panel logp">
-      <div class="flow-h"><h2>Event log</h2><label class="chk"><input type="checkbox" id="logall"> every task</label></div>
-      <ol id="log" class="log" aria-label="Run events, newest first"></ol>
-    </div>
-  </section>
+      <div class="transport" role="group" aria-label="Run controls">
+        <div class="tr-row">
+          <button class="btn btn-primary" id="play" type="button" aria-pressed="false"><span id="play-ic" aria-hidden="true">&#9654;</span> <span id="play-tx">Simulate run</span></button>
+          <button class="btn" id="back" type="button" aria-label="Back one task">&larr;</button>
+          <button class="btn" id="step" type="button" aria-label="Forward one task">&rarr;</button>
+          <button class="btn btn-ghost" id="reset" type="button">Reset</button>
+          <span class="num muted" id="tickout"></span>
+        </div>
+        <label class="sr-only" for="scrub">Scrub the run</label>
+        <input type="range" id="scrub" min="0" max="120" value="0" aria-valuetext="task 0 of 120">
+        <div class="tr-row">
+          <div class="field"><label for="speed">Speed</label>
+            <select class="input" id="speed"><option value="140">Slow</option><option value="60" selected>Normal</option><option value="20">Fast</option></select></div>
+          <div class="field"><label for="seed">Seed</label><input class="input mono" id="seed" size="9" autocomplete="off"></div>
+          <button class="btn btn-sm" id="dice" type="button">Re-roll</button>
+          <button class="btn btn-sm" id="units" type="button" aria-pressed="false">Show micro-credits</button>
+        </div>
+        <div class="tr-row"><div class="proof-badge" id="proof" role="status"></div></div>
+      </div>
+    </section>
 
-  <section class="panel chartp" aria-label="Spend over the run">
-    <div class="flow-h"><h2>Spend over the run</h2>
-      <p class="legend"><span class="ln-k dem"></span> without governor <span class="ln-k gov"></span> with governor <span class="ln-k bud"></span> budget <span class="ln-k res"></span> reserve line <span class="tri" aria-hidden="true"></span> cap hit</p></div>
-    <div id="chart" class="chartbox"></div>
-  </section>
+    <section class="kpis" id="kpis" aria-label="Key numbers"></section>
 
-  <section class="panel editor" aria-label="Policy editor">
-    <h2>Policy</h2>
-    <div id="editor"></div>
-  </section>
+    <section class="card" aria-labelledby="sp-h">
+      <div class="card-head"><h2 id="sp-h">The spillway</h2><span class="hint">Water is spend. Solid line is the hard cap. Dashed line is the pool's share.</span></div>
+      <div class="tanks" id="tanks"></div>
+      <ul class="spillway" id="spillway" style="margin-top:var(--s4)" aria-label="Spill routes"></ul>
+    </section>
 
-  <section class="panel exp" aria-label="Export">
-    <h2>Export</h2>
-    <div class="exp-btns">
-      <button type="button" class="btn primary" id="x-route">Download routing policy (JSON)</button>
-      <button type="button" class="btn" id="x-copy">Copy routing policy</button>
-      <button type="button" class="btn" id="x-csv">Download run (CSV)</button>
-      <button type="button" class="btn" id="x-pol">Download editable policy</button>
+    <div class="two">
+      <section class="card" aria-labelledby="fl-h">
+        <div class="card-head"><h2 id="fl-h">Where every credit is going</h2></div>
+        <div id="flow"></div>
+      </section>
+      <section class="card" aria-labelledby="cmp-h">
+        <div class="card-head"><h2 id="cmp-h">Same run, two ways</h2></div>
+        <div class="cmp" id="cmp"></div>
+      </section>
     </div>
-    <p class="hint" id="x-msg" role="status"></p>
-    <details><summary>Preview routing policy</summary><pre id="route-pre" class="mono pre" tabindex="0"></pre></details>
-  </section>
+
+    <div class="two">
+      <section class="card" aria-labelledby="ch-h">
+        <div class="card-head"><h2 id="ch-h">Cumulative spend</h2><span class="hint">Click the chart to jump to that task.</span></div>
+        <div class="chart" id="chart"></div>
+      </section>
+      <section class="card" aria-labelledby="lg-h">
+        <div class="card-head"><h2 id="lg-h">Governor log</h2><label class="row hint"><input type="checkbox" id="logall"> Show every task</label></div>
+        <ol class="log" id="log" aria-live="off"></ol>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>Keep this run</h2></div>
+      <div class="row">
+        <button class="btn btn-primary" id="save-run" type="button">Save to history</button>
+        <a class="btn" href="policy.html">Edit the policy</a>
+        <a class="btn" href="history.html">Compare runs</a>
+        <a class="btn" href="reports.html">Reports and exports</a>
+      </div>
+    </section>
+  </div>
+  <div class="sr-only" id="sr" aria-live="polite"></div>
 </main>
-<footer class="foot"><p>Built on the FlowLedger core (exact BigInt allocation, tag core-v1). Unit: micro-credits, 1 credit = 1,000,000. No network, no dependencies. Simulated data.</p></footer>
-<div id="sr" class="sr" aria-live="polite"></div>
-<script type="module" src="js/app.js"></script>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
+<script type="module" src="js/mission.js"></script>
 </body>
 </html>

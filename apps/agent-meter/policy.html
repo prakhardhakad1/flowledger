@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-app="agent-meter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Policy Studio: pools, caps and models with a live preview | Agent Meter</title>
+<meta name="description" content="Edit pools, caps, shares and model prices. Every keystroke is validated by the core and replays the whole run, so you see the savings change as you type.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main" class="am-main">
+  <div class="wrap">
+    <section class="am-head">
+      <p class="eyebrow reveal">Agent Meter &middot; Policy Studio</p>
+      <h1 class="reveal" style="--i:1">Change a cap. <span class="grad-text">Watch the savings move.</span></h1>
+      <p class="lead reveal" style="--i:2">Every edit is checked by the core and the whole run is replayed on the spot. The numbers under the editor are live, with the change against the policy you opened.</p>
+    </section>
+
+    <div class="live-strip" id="strip" role="status" aria-label="Live preview of this policy"></div>
+
+    <div class="two">
+      <section class="card" aria-labelledby="ed-h">
+        <div class="card-head"><h2 id="ed-h">Policy</h2>
+          <div class="row">
+            <button class="btn btn-sm" id="x-json" type="button">Export JSON</button>
+            <button class="btn btn-sm" id="x-copy" type="button">Copy JSON</button>
+            <label class="btn btn-sm" for="x-file" style="cursor:pointer">Import JSON</label><input type="file" id="x-file" accept="application/json,.json" class="sr-only">
+            <button class="btn btn-sm" id="x-revert" type="button">Revert edits</button>
+          </div></div>
+        <div id="editor"></div>
+        <p class="hint" id="x-msg" role="status"></p>
+      </section>
+      <div class="stack" style="display:grid;gap:var(--s5)">
+        <section class="card" aria-labelledby="pv-h">
+          <div class="card-head"><h2 id="pv-h">Where the budget goes</h2></div>
+          <div id="flow"></div>
+        </section>
+        <section class="card" aria-labelledby="rt-h">
+          <div class="card-head"><h2 id="rt-h">Pool shares</h2></div>
+          <div class="pbars" id="shares"></div>
+        </section>
+      </div>
+    </div>
+    <section class="card">
+      <div class="row"><a class="btn btn-primary" href="index.html">Run this policy in Mission Control</a><button class="btn" id="save-run" type="button">Save as a run in history</button></div>
+    </section>
+  </div>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
+<script type="module" src="js/studio.js"></script>
+</body>
+</html>

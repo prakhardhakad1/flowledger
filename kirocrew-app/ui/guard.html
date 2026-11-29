@@ -1,43 +1,52 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-app="agent-meter">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FlowLedger Budget Guard</title>
+<title>Budget Guard: a FlowLedger policy for agent credits | Kiro Crew app</title>
+<meta name="description" content="The FlowLedger core inside a Kiro Crew app. Paste a policy, see where each credit goes, and check spend headroom per pool.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
 <link rel="stylesheet" href="guard.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<a class="skip" href="#policy">Skip to policy</a>
-<header class="top">
-  <h1>BUDGET GUARD</h1>
-  <p class="dim">FlowLedger policy for agent credits. Advisory: it does not meter or block anything.</p>
-  <button id="theme" type="button" aria-label="Switch theme">Theme</button>
-</header>
-<main>
-  <section class="panel" aria-labelledby="h-policy">
-    <h2 id="h-policy">Policy graph (micro-credits, 1 credit = 1,000,000)</h2>
-    <label class="sr" for="policy">Policy JSON</label>
-    <textarea id="policy" spellcheck="false" rows="14"></textarea>
-    <div class="row">
-      <button id="run" type="button">Allocate</button>
-      <button id="reset" type="button">Reset to default</button>
-      <output id="status" role="status"></output>
-    </div>
-  </section>
-  <section class="panel" aria-labelledby="h-proof">
-    <h2 id="h-proof">Conservation proof</h2>
-    <p id="proof" class="mono" role="status"></p>
-  </section>
-  <section class="panel" aria-labelledby="h-sankey">
-    <h2 id="h-sankey">Where each credit goes</h2>
-    <div id="sankey" class="scroll"></div>
-  </section>
-  <section class="panel" aria-labelledby="h-pools">
-    <h2 id="h-pools">Pools and spend headroom</h2>
-    <p class="dim">Enter credits spent so far in each pool (up to 6 decimals). Warn at 80% used. Over means spent is above the allocation.</p>
-    <div class="scroll"><table id="pools"><thead><tr><th scope="col">Pool</th><th scope="col">Allocated</th><th scope="col">Spent</th><th scope="col">Remaining</th><th scope="col">Used</th><th scope="col">Status</th></tr></thead><tbody></tbody></table></div>
-  </section>
+<header id="fl-nav"></header>
+<main id="main" class="bg-main">
+  <div class="wrap">
+    <section class="bg-head">
+      <p class="eyebrow">Kiro Crew app &middot; Budget Guard</p>
+      <h1>A budget your agents <span class="grad-text">can read.</span></h1>
+      <p class="lead">FlowLedger policy for agent credits. Advisory: it does not meter or block anything. It tells an agent how much headroom each pool has left.</p>
+    </section>
+    <section class="card" aria-labelledby="h-policy">
+      <h2 id="h-policy">Policy graph <span class="hint">micro-credits, 1 credit = 1,000,000</span></h2>
+      <label class="sr-only" for="policy">Policy JSON</label>
+      <textarea id="policy" class="input mono" spellcheck="false" rows="14"></textarea>
+      <div class="row" style="margin-top:var(--s3)">
+        <button id="run" class="btn btn-primary" type="button">Allocate</button>
+        <button id="reset" class="btn" type="button">Reset to default</button>
+        <output id="status" role="status"></output>
+      </div>
+    </section>
+    <section class="card" aria-labelledby="h-proof">
+      <h2 id="h-proof">Conservation proof</h2>
+      <p id="proof" class="mono proof-line" role="status"></p>
+    </section>
+    <section class="card" aria-labelledby="h-sankey">
+      <h2 id="h-sankey">Where each credit goes</h2>
+      <div id="sankey" class="scroll"></div>
+    </section>
+    <section class="card" aria-labelledby="h-pools">
+      <h2 id="h-pools">Pools and spend headroom</h2>
+      <p class="muted">Enter credits spent so far in each pool (up to 6 decimals). Warn at 80% used. Over means spent is above the allocation.</p>
+      <div class="scroll table-wrap"><table id="pools"><thead><tr><th scope="col">Pool</th><th scope="col" class="n">Allocated</th><th scope="col">Spent</th><th scope="col" class="n">Remaining</th><th scope="col" class="n">Used</th><th scope="col">Status</th></tr></thead><tbody></tbody></table></div>
+    </section>
+  </div>
 </main>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
 <script type="module" src="guard.js"></script>
 </body>
 </html>

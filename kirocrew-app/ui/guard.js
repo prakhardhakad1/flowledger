@@ -61,11 +61,9 @@ async function init() {
   defaultText = await (await fetch('../policy/budget-guard.policy.json')).text();
   let saved = null; try { saved = localStorage.getItem(KEY); } catch { /* ignore */ }
   $('policy').value = saved || defaultText;
-  if (params.get('theme')) document.documentElement.dataset.theme = params.get('theme');
   if (params.get('spent')) try { const s = JSON.parse(params.get('spent')); if (s && typeof s === 'object' && !Array.isArray(s)) spent = s; } catch { /* ignore */ }
   $('run').addEventListener('click', render);
   $('reset').addEventListener('click', () => { $('policy').value = defaultText; spent = {}; render(); });
-  $('theme').addEventListener('click', () => { const d = document.documentElement; d.dataset.theme = d.dataset.theme === 'dark' ? 'light' : 'dark'; });
   render();
 }
 init().catch((e) => { $('status').textContent = 'Could not load: ' + e.message; });

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-app="agent-meter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run History: compare two runs side by side | Agent Meter</title>
+<meta name="description" content="Every saved run replays exactly from its policy and seed. Pick two, scrub through time, and see before and after with the numbers that moved.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main" class="am-main">
+  <div class="wrap">
+    <section class="am-head">
+      <p class="eyebrow reveal">Agent Meter &middot; Run History</p>
+      <h1 class="reveal" style="--i:1">Same budget, two ways. <span class="grad-text">See what moved.</span></h1>
+      <p class="lead reveal" style="--i:2">A saved run is a policy plus a seed, so it replays to the exact same credits. Pick a run for A and one for B, then scrub through time.</p>
+    </section>
+
+    <section class="card" aria-labelledby="cmp-h">
+      <div class="card-head"><h2 id="cmp-h">Compare</h2>
+        <div class="row"><label class="hint" for="scrub">Task</label><input type="range" id="scrub" min="0" max="120" value="120" style="width:min(320px,60vw)" aria-valuetext="task 120"><span class="num muted" id="tickout"></span></div></div>
+      <div id="empty" class="empty hidden">Save at least two runs from Mission Control or the Policy Studio to compare them.</div>
+      <div id="compare">
+        <div class="vs" id="vs"></div>
+        <div class="wipe" style="margin-top:var(--s4)"><div id="chart" class="chart"></div></div>
+        <div class="table-wrap" style="margin-top:var(--s4)"><table class="dtable" id="dtable"><caption class="sr-only">Run A against run B</caption></table></div>
+        <h3 style="margin-top:var(--s5)">Spend by pool (end of run)</h3>
+        <div class="pbars" id="pbars"></div>
+      </div>
+    </section>
+
+    <section class="card" aria-labelledby="runs-h">
+      <div class="card-head"><h2 id="runs-h">Saved runs</h2><span class="hint" id="runs-count"></span></div>
+      <div class="runs" id="runs"></div>
+      <div class="row" style="margin-top:var(--s4)"><a class="btn btn-primary" href="index.html">Run and save another</a><button class="btn" id="clear" type="button">Remove all runs</button><button class="btn" id="restore" type="button">Restore sample runs</button></div>
+    </section>
+  </div>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
+<script type="module" src="js/history.js"></script>
+</body>
+</html>

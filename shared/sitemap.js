@@ -22,9 +22,9 @@ export const SITE = {
     { id: 'agent-meter', label: 'Agent Meter', blurb: 'A credit governor for AI agents', href: 'apps/agent-meter/',
       pages: [
         { href: 'apps/agent-meter/', label: 'Mission Control', ready: true },
-        { href: 'apps/agent-meter/policy.html', label: 'Policy Studio', ready: false },
-        { href: 'apps/agent-meter/runs.html', label: 'Runs', ready: false },
-        { href: 'apps/agent-meter/reports.html', label: 'Reports', ready: false },
+        { href: 'apps/agent-meter/policy.html', label: 'Policy Studio', ready: true },
+        { href: 'apps/agent-meter/history.html', label: 'History', ready: true },
+        { href: 'apps/agent-meter/reports.html', label: 'Reports', ready: true },
         { href: 'apps/agent-meter/settings.html', label: 'Settings', ready: false },
       ] },
     { id: 'budget-guard', label: 'Budget Guard', blurb: 'The core inside a Kiro Crew app', href: 'kirocrew-app/ui/guard.html', pages: [] },

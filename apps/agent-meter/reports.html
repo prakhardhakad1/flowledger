@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" data-app="agent-meter">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports: routing JSON, CSV and a trace for every credit | Agent Meter</title>
+<meta name="description" content="Export the routing policy and the run as CSV, then click any slice of the budget to see which task, pool and model paid for it. The proof badge re-checks the sum.">
+<link rel="icon" type="image/svg+xml" href="../../shared/logo.svg">
+<link rel="stylesheet" href="../../shared/tokens.css">
+<link rel="stylesheet" href="../../shared/components.css">
+<link rel="stylesheet" href="css/app.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main" class="am-main">
+  <div class="wrap">
+    <section class="am-head">
+      <p class="eyebrow reveal">Agent Meter &middot; Reports</p>
+      <h1 class="reveal" style="--i:1">Follow every credit <span class="grad-text">to the task that spent it.</span></h1>
+      <p class="lead reveal" style="--i:2">The budget is cut into 100 slices. Click one to see which task paid for it, in which pool, on which model.</p>
+    </section>
+
+    <section class="card" aria-labelledby="pf-h">
+      <div class="card-head"><h2 id="pf-h">Proof</h2><span class="hint" id="pf-sub"></span></div>
+      <div class="proof-badge" id="proof" role="status"></div>
+    </section>
+
+    <section class="card" aria-labelledby="tr-h">
+      <div class="card-head"><h2 id="tr-h">Trace a credit</h2><span class="hint">Slice 1 is the first 1% of the budget. Striped slices are the reserve.</span></div>
+      <div class="slices" id="slices" role="group" aria-label="100 slices of the budget, one per percent"></div>
+      <ul class="legend" id="legend"></ul>
+      <div class="slice-detail" id="detail" role="status" aria-live="polite"></div>
+    </section>
+
+    <div class="two">
+      <section class="card" aria-labelledby="rt-h">
+        <div class="card-head"><h2 id="rt-h">Routing policy</h2>
+          <div class="row"><button class="btn btn-sm" id="x-route" type="button">Download JSON</button></div></div>
+        <div class="code"><span class="tag">agent-meter.routing-policy/1</span><pre id="route-pre" tabindex="0" style="max-height:340px;overflow:auto"></pre></div>
+      </section>
+      <section class="card" aria-labelledby="ex-h">
+        <div class="card-head"><h2 id="ex-h">Exports</h2></div>
+        <p class="muted">The CSV has one row per task. Every money column is an exact whole number of micro-credits.</p>
+        <div class="row"><button class="btn btn-primary" id="x-csv" type="button">Download run CSV</button><button class="btn" id="x-pol" type="button">Download policy JSON</button></div>
+        <p class="hint" id="x-msg" role="status"></p>
+        <h3 style="margin-top:var(--s5)">Audit trail</h3>
+        <div class="row"><label class="hint" for="aud-t">Task</label><input type="range" id="aud-t" min="0" max="120" value="120"><span class="num muted" id="aud-n"></span></div>
+        <pre class="code audit" id="audit" tabindex="0" aria-label="Core allocation trace for the chosen task"></pre>
+      </section>
+    </div>
+  </div>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="../../shared/nav.js"></script>
+<script type="module" src="js/reports.js"></script>
+</body>
+</html>
