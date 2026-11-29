@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Changelog | FlowLedger</title>
+<meta name="description" content="What changed in each FlowLedger release.">
+<link rel="icon" type="image/svg+xml" href="shared/logo.svg">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/components.css">
+<link rel="stylesheet" href="site/site.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main">
+  <section class="page-head"><div class="wrap narrow">
+    <p class="eyebrow">Changelog</p>
+    <h1>What changed.</h1>
+  </div></section>
+  <section class="wrap narrow">
+    <article class="card rel reveal"><div class="row between"><h2>v2</h2><span class="pill hot">in progress</span></div>
+      <ul><li>New multipage site: Home, How it works, Proof, Playground, Docs, Built with Kiro.</li><li>Shared design system (tokens, components, nav, motion) used by every page, dark and light, keyboard and reduced-motion friendly.</li><li>Live proof runner: thousands of random graphs through the real core in a Web Worker, with fail-injection.</li><li>Playground with core validation errors, explain trace and share links.</li><li>Core unchanged: still tag <code>core-v1</code>.</li></ul></article>
+    <article class="card rel reveal"><div class="row between"><h2>v1</h2><span class="pill ok">published</span></div>
+      <ul><li>Frozen zero-dependency core at <code>core-v1</code>: validation, allocation, largest-remainder rounding, explain trace, Sankey.</li><li>Fin Cascade and Agent Meter apps.</li><li>MCP server with six tools, flow-auditor agent and Budget Guard Kiro Crew app.</li><li>Browser end-to-end check for all three apps.</li></ul></article>
+  </section>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="shared/nav.js"></script>
+</body>
+</html>

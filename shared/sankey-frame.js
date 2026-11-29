@@ -1,6 +1,6 @@
 // Sankey frame: wraps the frozen core layout + SVG renderer, adds flowing sparks, a table alternative and resize handling.
 // Core is imported by relative path from this module, so it resolves from any page depth.
-import { layoutSankey, renderSankeySvg, renderSankeyTable, formatINR, formatCredits } from '../packages/core/src/index.js';
+import { layoutSankey, renderSankeySvg, renderSankeyTable, PALETTE, formatINR, formatCredits } from '../packages/core/src/index.js';
 import { raf } from './ui.js';
 
 export const fmt = {
@@ -39,6 +39,8 @@ export function mountSankey(host, opts = {}) {
     if (!layout.links.length) { sk.innerHTML = '<p class="sk-empty">Nothing flows yet. Add an amount to a source.</p>'; if (alt) alt.innerHTML = ''; return; }
     sk.innerHTML = renderSankeySvg(layout, { title, format: f, font: `${narrow ? 11 : 12}px system-ui, sans-serif` });
     const links = sk.querySelector('.links');
+    const col = new Map(layout.nodes.map((n, i) => [n.id, n.id === '__unallocated' ? '#7A7A7A' : PALETTE[i % PALETTE.length]]));
+    [...links.children].forEach((p, i) => p.setAttribute('stroke', col.get(layout.links[i].to)));
     for (const p of [...links.children]) {
       if (p.hasAttribute('stroke-dasharray')) continue;
       const s = p.cloneNode(false); s.setAttribute('class', 'spark'); s.setAttribute('aria-hidden', 'true'); links.append(s);

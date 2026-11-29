@@ -1,5 +1,5 @@
 // Motion helpers. Every effect has a reduced-motion fallback that shows the final state at once.
-export const reducedMotion = () => globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false;
+export const reducedMotion = () => (globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false) || /[?&]still=1/.test(location.search);
 
 /** Fade/rise elements with class .reveal when they scroll into view. Staggers by --i. */
 export function reveal(root = document) {

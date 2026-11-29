@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs: core API, graph schema and MCP tools | FlowLedger</title>
+<meta name="description" content="The FlowLedger core API, the graph schema, and the six MCP tools, with live Try buttons.">
+<link rel="icon" type="image/svg+xml" href="shared/logo.svg">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/components.css">
+<link rel="stylesheet" href="site/site.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow reveal">Docs</p>
+    <h1 class="reveal" style="--i:1">Small API. <span class="grad-text">Total clarity.</span></h1>
+    <p class="lead reveal" style="--i:2">Plain ES modules, zero dependencies, BigInt minor units. Works in the browser and Node 20+.</p>
+  </div></section>
+  <section class="wrap docs">
+    <nav class="toc" aria-label="On this page"><a href="#use">Use it</a><a href="#schema">Graph schema</a><a href="#api">Core API</a><a href="#errors">Errors</a><a href="#mcp">MCP tools</a></nav>
+    <div class="doc-body">
+      <h2 id="use">Use it</h2>
+      <div class="code"><span class="tag">js</span><pre>import { parseGraph, allocate, formatINR } from './packages/core/src/index.js';
+
+const graph  = parseGraph(await (await fetch('./examples/freelancer.json')).text());
+const result = allocate(graph);                  // or allocate(graph, { income: 20000000n })
+console.log(formatINR(result.sinks.tax));        // "₹22,500.00"
+for (const step of result.trace) console.log(step.n, step.why);</pre></div>
+      <p class="muted" style="margin-top:var(--s3)">Amounts are <code>BigInt</code> minor units: paise for INR, micro-credits (1 credit = 1,000,000) for token budgets. Never floats. In JSON they are decimal strings.</p>
+
+      <h2 id="schema">Graph schema</h2>
+      <div class="code"><span class="tag">json</span><pre>{ "nodes": [{ "id": "income", "type": "source|bucket|sink", "label": "?", "amount": "?source default", "cap": "?", "spillTo": "?needs cap" }],
+  "edges": [{ "id": "?", "from": "income", "to": "tax", "mode": "fixed|percent|remainder",
+              "amount": "?", "bps": 1500, "tier": 0, "cap": "?", "min": "?", "gate": { "minInflow": "?" }, "label": "?" }] }</pre></div>
+      <ul class="muted">
+        <li>Edges are served by <code>tier</code>, low first. In a tier: <code>fixed</code>, then <code>percent</code> of what is left, then <code>remainder</code>.</li>
+        <li><code>bps</code> are basis points (10000 = 100%). Percent edges of one node and tier sum to at most 10000.</li>
+        <li>Edge <code>cap</code> limits movement. Edge <code>min</code> blocks tiny moves. <code>gate.minInflow</code> opens an edge only when the node received enough.</li>
+        <li>Node <code>cap</code> limits what it accepts. Excess goes to <code>spillTo</code>, else it is reported as unallocated.</li>
+        <li>Rounding is largest remainder. Ties go to the lowest <code>to</code> id, then edge id.</li>
+      </ul>
+
+      <h2 id="api">Core API</h2>
+      <div class="table-wrap"><table><thead><tr><th>Function</th><th>Does</th></tr></thead><tbody>
+        <tr><td><code>allocate(graph, inputs?)</code></td><td>Run the graph. Returns <code>{ inputs, total, nodes, edges, sinks, unallocated, trace }</code>.</td></tr>
+        <tr><td><code>validateGraph(graph)</code></td><td><code>{ ok, errors: [{ code, message, path?, cycle? }] }</code></td></tr>
+        <tr><td><code>assertValidGraph(graph)</code></td><td>Throws the first error.</td></tr>
+        <tr><td><code>parseGraph(textOrObject)</code></td><td>JSON to a graph with BigInt. Does not mutate.</td></tr>
+        <tr><td><code>stringify(v)</code> / <code>serializeResult(r)</code></td><td>JSON that writes BigInt as strings.</td></tr>
+        <tr><td><code>largestRemainder(base, weights, denom, keys)</code></td><td>The rounding primitive.</td></tr>
+        <tr><td><code>formatINR(paise)</code> / <code>formatCredits(micro)</code> / <code>formatAmount()</code></td><td>Display formatting.</td></tr>
+        <tr><td><code>layoutSankey(graph, result, opts)</code></td><td>Layered layout as data.</td></tr>
+        <tr><td><code>renderSankeySvg(layout, opts)</code> / <code>renderSankeyTable(layout)</code></td><td>SVG string and its text-table alternative.</td></tr>
+      </tbody></table></div>
+      <p class="hint" style="margin-top:var(--s3)">Always true: <code>sum(sinks) + unallocated === total</code>.</p>
+
+      <h2 id="errors">Errors</h2>
+      <p class="muted"><code>BAD_AMOUNT</code>, <code>BAD_GRAPH</code>, <code>BAD_JSON</code>, <code>BAD_INPUT</code>, <code>DUPLICATE_NODE</code>, <code>DUPLICATE_EDGE</code>, <code>UNKNOWN_NODE</code>, <code>CYCLE</code> (with <code>error.cycle = ['a','b','a']</code>).</p>
+
+      <h2 id="mcp">MCP tools</h2>
+      <p class="muted">Run <code>node packages/mcp-server/src/server.js</code>. Kiro picks it up from <code>.kiro/settings/mcp.json</code>. The Try buttons below run the same logic on the freelancer example, in this page, with the real core.</p>
+      <div class="grid" id="tools"></div>
+    </div>
+  </section>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="shared/nav.js"></script>
+<script type="module" src="site/docs.js"></script>
+</body>
+</html>

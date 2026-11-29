@@ -19,6 +19,7 @@ export function setTheme(t) {
   document.dispatchEvent(new CustomEvent('fl:theme', { detail: t }));
 }
 export function initTheme() {
+  if (/[?&]still=1/.test(location.search)) document.documentElement.classList.add('still');
   try { const t = localStorage.getItem(THEME_KEY); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch { /* ignore */ }
 }
 

@@ -210,6 +210,9 @@ dialog.fl-dialog::backdrop { background: rgba(0,0,0,.6); backdrop-filter: blur(4
 .reveal.in { opacity: 1; transform: none; }
 .no-js .reveal { opacity: 1; transform: none; }
 .ring { transform: rotate(-90deg); } .ring circle { fill: none; stroke-width: 10; } .ring .bg { stroke: var(--line); } .ring .fg { stroke: url(#ring-g); stroke-linecap: round; transition: stroke-dashoffset 120ms linear; }
+.still *, .still *::before, .still *::after { transition: none !important; animation: none !important; }
+.still .reveal { opacity: 1; transform: none; }
+.still .sankey-frame .links path.spark { display: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }

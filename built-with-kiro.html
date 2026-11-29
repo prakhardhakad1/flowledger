@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Built with Kiro | FlowLedger</title>
+<meta name="description" content="Specs first, steering, hooks, an MCP server, a custom agent and a Kiro Crew app. How Kiro built FlowLedger.">
+<link rel="icon" type="image/svg+xml" href="shared/logo.svg">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/components.css">
+<link rel="stylesheet" href="site/site.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow reveal">Built with Kiro</p>
+    <h1 class="reveal" style="--i:1">Specs first. <span class="grad-text">Everything else follows.</span></h1>
+    <p class="lead reveal" style="--i:2">Every part of FlowLedger started as a Kiro spec. Hooks keep the frozen core frozen. An MCP server and a read-only agent let Kiro prove a budget before it spends one.</p>
+  </div></section>
+
+  <section class="wrap">
+    <div class="grid c3">
+      <a class="card reveal" href="https://github.com/prakhardhakad1/flowledger/tree/submission/.kiro/specs"><h3>6 specs</h3><p class="muted">core, fin-cascade, agent-meter, mcp-server, kirocrew-app and site-v2. Each has requirements, design and tasks, committed before the code.</p><span class="go">Read the specs</span></a>
+      <a class="card reveal" style="--i:1" href="https://github.com/prakhardhakad1/flowledger/tree/submission/.kiro/steering"><h3>4 steering files</h3><p class="muted">product, tech, architecture and testing rules that every Kiro session reads first: BigInt only, no dependencies, core frozen.</p><span class="go">Read the steering</span></a>
+      <a class="card reveal" style="--i:2" href="https://github.com/prakhardhakad1/flowledger/tree/submission/.kiro/hooks"><h3>4 hooks</h3><p class="muted">Tests run on save. A boundary check fails if anything under <code>packages/core</code> changes after the tag. Graph files are audited on save.</p><span class="go">See the hooks</span></a>
+      <a class="card reveal" href="https://github.com/prakhardhakad1/flowledger/tree/submission/packages/mcp-server"><h3>MCP server</h3><p class="muted">Six tools over stdio, zero dependencies: validate, allocate, explain, diff, prove, headroom. Ten tests spawn the real server.</p><span class="go">Open the server</span></a>
+      <a class="card reveal" style="--i:1" href="https://github.com/prakhardhakad1/flowledger/blob/submission/.kiro/agents/flow-auditor.json"><h3>flow-auditor agent</h3><p class="muted">A read-only custom agent wired to the MCP server. It audits a graph and explains every unit without editing anything.</p><span class="go">See the agent</span></a>
+      <a class="card reveal" style="--i:2" href="kirocrew-app/ui/guard.html"><h3>Kiro Crew app</h3><p class="muted">Budget Guard: the same core inside a Kiro Crew app, with its own agent, skill and MCP server.</p><span class="go">Open Budget Guard</span></a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <p class="eyebrow reveal">Timeline</p>
+      <h2 class="reveal">One night, in the order it happened.</h2>
+      <ol class="timeline">
+        <li class="reveal"><time>00:03</time><div><b>Spec: core</b><p>Requirements, design and tasks for the allocation engine.</p></div></li>
+        <li class="reveal"><time>00:07</time><div><b>Core engine</b><p>Validation, allocation, largest-remainder rounding, Sankey layout. Then 54 tests including seeded property tests.</p></div></li>
+        <li class="reveal"><time>00:15</time><div><b>Core frozen</b><p>Tagged <code>core-v1</code>. From here a hook fails any edit under <code>packages/core</code>.</p></div></li>
+        <li class="reveal"><time>00:28</time><div><b>Fin Cascade</b><p>Spec, money and plan logic, engine, then the animated UI. Not one line of core changed.</p></div></li>
+        <li class="reveal"><time>00:53</time><div><b>Agent Meter</b><p>A credit governor that downgrades work to cheaper models instead of stopping.</p></div></li>
+        <li class="reveal"><time>01:08</time><div><b>MCP server and agent</b><p>Six tools, a read-only agent, and the Budget Guard Kiro Crew app.</p></div></li>
+        <li class="reveal"><time>01:27</time><div><b>QA, polish, publish</b><p>Browser checks for all three apps, accessibility fixes, public repo and Pages.</p></div></li>
+        <li class="reveal"><time>Next</time><div><b>v2</b><p>This site and a shared design system, then the apps move onto it.</p></div></li>
+      </ol>
+    </div>
+  </section>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="shared/nav.js"></script>
+</body>
+</html>

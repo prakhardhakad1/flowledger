@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How it works | FlowLedger</title>
+<meta name="description" content="A graph, a few rules, integer allocation and an explain trace. The four ideas behind FlowLedger.">
+<link rel="icon" type="image/svg+xml" href="shared/logo.svg">
+<link rel="stylesheet" href="shared/tokens.css">
+<link rel="stylesheet" href="shared/components.css">
+<link rel="stylesheet" href="site/site.css">
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<header id="fl-nav"></header>
+<main id="main">
+  <section class="page-head"><div class="wrap">
+    <p class="eyebrow reveal">How it works</p>
+    <h1 class="reveal" style="--i:1">Four ideas. <span class="grad-text">No surprises.</span></h1>
+    <p class="lead reveal" style="--i:2">Scroll. The diagram on the right is the real core, and it changes with each step.</p>
+  </div></section>
+  <section class="wrap story">
+    <ol class="stepper story-steps" id="steps">
+      <li data-step="0" class="active"><h2>1. A graph, not a spreadsheet</h2><p>Money enters at a <b>source</b>, passes through <b>buckets</b>, and stops at <b>sinks</b>. Here every sink just takes an equal share of the remainder.</p><p class="muted">Nodes and edges are plain JSON. No cycles allowed: the core refuses them and shows the loop.</p></li>
+      <li data-step="1"><h2>2. Rules, in order</h2><p>Edges are served by <b>tier</b>. Inside a tier, <code>fixed</code> amounts go first, then <code>percent</code> of what is left, then <code>remainder</code> shares. Add caps, minimums and gates.</p><p class="muted">Tax takes 15% first. Rent and bills are fixed. The travel fund opens only in a one lakh month.</p></li>
+      <li data-step="2"><h2>3. Whole units only</h2><p>Everything is an integer in minor units (paise, micro-credits). When a split does not divide evenly, the largest remainder wins the extra unit. Ties break by id, so input order never matters.</p><p class="muted">The amount is now &#8377;1,00,001.01. Not one paisa is lost or made up.</p></li>
+      <li data-step="3"><h2>4. Every unit explained</h2><p>Each move comes with a numbered, plain-English reason. The last line is the proof: <code>sum(sinks) + unallocated = total</code>.</p><p class="muted">Kiro can ask the MCP server for the same trace before it spends anything.</p></li>
+    </ol>
+    <div class="story-stage">
+      <div class="panel" style="padding:var(--s4)">
+        <div class="row between" style="margin-bottom:var(--s3)"><span class="pill" id="step-pill">Step 1 of 4</span><span class="pill ok" id="story-sum"><span class="dot"></span><span>exact</span></span></div>
+        <div id="story-sankey"></div>
+        <ol class="trace" id="story-trace" hidden></ol>
+      </div>
+    </div>
+  </section>
+  <section class="section"><div class="wrap"><div class="card kiro-band reveal"><div><h2>Want to poke it?</h2><p class="lead">Edit the same graph yourself in the playground.</p></div><div class="row"><a class="btn btn-primary" href="playground.html">Open the playground</a><a class="btn" href="proof.html">Run the proof</a></div></div></div></section>
+</main>
+<footer id="fl-footer"></footer>
+<script type="module" src="shared/nav.js"></script>
+<script type="module" src="site/how.js"></script>
+</body>
+</html>
