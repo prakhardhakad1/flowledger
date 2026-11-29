@@ -34,6 +34,7 @@ const checks = [
   { name: 'fin-cascade-reports', url: `/apps/fin-cascade/reports.html`, must: [/Coin 1 of 100 went to/, /0 of 7 sent/] },
   { name: 'fin-cascade-settings', url: `/apps/fin-cascade/settings.html`, must: [/Number format/, /Example: .12,34,567/] },
   { name: 'agent-meter', url: `/apps/agent-meter/index.html`, must: [/\u2713 EXACT/, /<svg[^>]*viewBox/, /class="tank/] },
+  { name: 'agent-meter-import', url: `/apps/agent-meter/index.html?sample=kiro-crew&tick=999`, must: [/would have hit the budget at task \d+ of 94/, /finished 94 of 94 tasks/, /\u2713 EXACT/, /1 problem/] },
   { name: 'agent-meter-policy', url: `/apps/agent-meter/policy.html`, must: [/credits saved/, /Policy is valid/, /<svg[^>]*role="group"/] },
   { name: 'agent-meter-history', url: `/apps/agent-meter/history.html`, must: [/B minus A/, /vs-col/, /<polyline/] },
   { name: 'agent-meter-reports', url: `/apps/agent-meter/reports.html`, must: [/\u2713 EXACT/, /Slice \d+ of 100/, /agent-meter\.routing-policy/] },

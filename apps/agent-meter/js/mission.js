@@ -7,6 +7,8 @@ import { fmtMicro, pctNum, pctText } from './units.js';
 import { renderChart, tickFromX } from './ui/chart.js';
 import { h, fill } from './ui/dom.js';
 import { S, save, fmt, model, addRun, poolColor } from './common.js';
+import { initByo, showVerdict } from './byo.js';
+import { tryThis } from './tryit.js';
 
 const q = new URLSearchParams(location.search);
 let M = model(), t = 0, playing = false, delay = Number(q.get('delay')) || 60, logAll = false, loop = 0;
@@ -20,6 +22,8 @@ function recompute() {
 
 function render() {
   const bad = !M.ok;
+  showVerdict(M);
+  $('#seed').disabled = $('#dice').disabled = !!S.imp;
   for (const id of ['play', 'back', 'step', 'reset', 'scrub']) $('#' + id).disabled = bad;
   if (bad) { $('#proof').className = 'proof-badge bad'; $('#proof').textContent = 'The saved policy has errors: ' + M.errors[0].message + ' Fix it in the Policy Studio.'; return; }
   const { P, frames, N } = M, f = frames[t], s = M.sum(t);
@@ -137,6 +141,14 @@ document.addEventListener('keydown', (e) => {
   if (e.key === ' ') { e.preventDefault(); setPlaying(!playing); }
   else if (e.key === 'ArrowRight') { setPlaying(false); go(t + 1); } else if (e.key === 'ArrowLeft') { setPlaying(false); go(t - 1); }
 });
+
+// An import starts at the end of the run so the before/after is on screen; the play button replays it.
+initByo((fresh) => {
+  setPlaying(false); recompute(); t = 0;
+  if (fresh && M.ok) { if (q.get('tick')) go(M.N); else if (reducedMotion()) go(Math.round(M.N * 0.7)); else setPlaying(true); }
+  render();
+});
+tryThis({ key: 'am', before: '.hero', text: 'Load a sample usage log below and watch the governor replay a real run.', linkText: 'Load Kiro Crew sample', href: '?sample=kiro-crew' });
 
 if (M.ok) {
   if (q.get('tick')) t = Math.min(Number(q.get('tick')) || 0, M.N);

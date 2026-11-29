@@ -37,7 +37,7 @@ fs.mkdirSync(out, { recursive: true });
 
 let bad = 0;
 for (const p of pages) {
-  const slug = p.replace(/[\\/]/g, '-').replace(/\.html$/, '') || 'index';
+  const slug = p.replace(/[\\/?&=]+/g, '-').replace(/\.html$/, '') || 'index';
   const target = `http://127.0.0.1:${port}/${name}/${p}${p.includes('?') ? '&' : '?'}theme=${theme}${real ? '' : '&still=1'}`;
   const shot = path.join(out, `${slug}-${mobile ? '390' : 'desktop'}-${theme}.png`);
   const url = mobile ? `http://127.0.0.1:${port}/__frame?src=${encodeURIComponent(`/${name}/${p}${p.includes('?') ? '&' : '?'}theme=${theme}${real ? '' : '&still=1'}`)}` : target;

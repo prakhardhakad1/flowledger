@@ -49,6 +49,29 @@
       </div>
     </section>
 
+    <section class="card byo" id="byo" aria-labelledby="byo-h">
+      <div class="card-head"><h2 id="byo-h">Bring your own run</h2><span class="hint">Replay a real usage log through the governor. It stays in your browser.</span></div>
+      <p class="byo-verdict" id="byo-verdict" role="status"></p>
+      <div class="row">
+        <button class="btn btn-primary" id="byo-s1" type="button">Load sample: Kiro Crew build</button>
+        <button class="btn" id="byo-s2" type="button">Load sample: coding agent day</button>
+        <button class="btn btn-ghost" id="byo-off" type="button" hidden>Back to the seeded demo</button>
+      </div>
+      <details class="byo-d" id="byo-d">
+        <summary>Paste or drop your own log</summary>
+        <p class="hint">CSV with a header row: <code>timestamp,agent,model,input_tokens,output_tokens,credits</code>. Or a JSON array of objects with the same keys. Up to 400 rows.</p>
+        <label class="sr-only" for="byo-text">Usage log</label>
+        <textarea class="input" id="byo-text" rows="7" spellcheck="false" placeholder="timestamp,agent,model,input_tokens,output_tokens,credits&#10;2026-11-28T18:00:53Z,conductor,claude-sonnet-4,27120,3942,0.0375"></textarea>
+        <div class="row byo-act">
+          <button class="btn btn-sm" id="byo-pick" type="button">Choose a file</button>
+          <input type="file" id="byo-file" accept=".csv,.json,.txt,text/csv,application/json" hidden>
+          <div class="field"><label for="byo-budget">Budget in credits</label><input class="input mono" id="byo-budget" size="9" inputmode="decimal" autocomplete="off" placeholder="auto"></div>
+          <button class="btn btn-primary" id="byo-go" type="button" disabled>Replay with the governor</button>
+        </div>
+        <div id="byo-prev" aria-live="polite"></div>
+      </details>
+    </section>
+
     <section class="kpis" id="kpis" aria-label="Key numbers"></section>
 
     <section class="card" aria-labelledby="sp-h">

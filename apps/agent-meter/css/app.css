@@ -145,3 +145,21 @@ body { background: radial-gradient(1100px 520px at 12% -140px, color-mix(in srgb
 @media (max-width: 520px) { .run { grid-template-columns: 1fr; } .pb-row { grid-template-columns: 5rem 1fr 1fr; } }
 @media (prefers-reduced-motion: reduce) { .vessel .water::before, .tank.spill .vessel::after { animation: none; } }
 html.still .vessel .water::before, html.still .tank.spill .vessel::after { animation: none; }
+
+/* Bring your own run */
+.byo { margin-bottom: var(--s4); }
+.byo.drop { outline: 2px dashed var(--accent); outline-offset: 4px; }
+.byo-verdict { margin: 0 0 var(--s3); padding: var(--s3) var(--s4); border-radius: var(--r1); background: var(--bg-2); border: 1px solid var(--line); line-height: 1.5; }
+.byo.on .byo-verdict { border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); }
+.byo-verdict .v-bad { color: var(--bad); font-weight: 600; }
+.byo-verdict .v-good { color: var(--good); font-weight: 600; }
+.byo-verdict .v-sub { display: block; margin-top: 4px; }
+.byo-d { margin-top: var(--s3); }
+.byo-d summary { cursor: pointer; padding: 8px 4px; color: var(--accent); font-weight: 600; min-height: 44px; display: flex; align-items: center; }
+.byo-d textarea { margin: var(--s2) 0; resize: vertical; }
+.byo-act { margin-bottom: var(--s3); }
+.byo-act .field { flex-direction: row; align-items: center; gap: 8px; }
+.byo-errs { margin: var(--s2) 0 0; padding-left: 1.2rem; font-size: .88rem; color: var(--muted); }
+.byo-errs b { color: var(--text); }
+.byo-d .table-wrap { margin-top: var(--s2); }
+
