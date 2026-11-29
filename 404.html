@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="shared/tokens.css">
 <link rel="stylesheet" href="shared/components.css">
 <link rel="stylesheet" href="site/site.css">
-<script>try{var t=localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>try{var m=/[?&]theme=(light|dark)/.exec(location.search),t=m?m[1]:localStorage.getItem('fl2:theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <header id="fl-nav"></header>

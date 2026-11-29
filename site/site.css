@@ -80,5 +80,14 @@
 .timeline time { font: 600 .85rem var(--mono); color: var(--accent); padding-top: 3px; }
 .timeline p { margin: 2px 0 0; color: var(--muted); }
 .rel { margin-bottom: var(--s5); } .rel h2 { margin: 0; font-size: 1.8rem; } .rel ul { color: var(--muted); padding-left: 20px; } .rel li { margin: 8px 0; }
-.lost { padding-top: clamp(48px, 12vw, 140px); padding-bottom: var(--s7); min-height: 60vh; }
+.lost { padding-top: clamp(48px, 12vw, 140px); padding-bottom: var(--s7); }
 .lost h1 { max-width: 16ch; }
+
+@media (max-width: 600px) {
+  .doc-body .table-wrap table, .doc-body .table-wrap tbody, .doc-body .table-wrap tr, .doc-body .table-wrap td { display: block; width: 100%; }
+  .doc-body .table-wrap thead { display: none; }
+  .doc-body .table-wrap td { border-top: 0; padding: 4px 14px; text-align: left; font-family: var(--font); }
+  .doc-body .table-wrap tr { border-top: 1px solid var(--line); padding: 8px 0; }
+  .doc-body .table-wrap tr:first-child { border-top: 0; }
+  .doc-body code { word-break: break-word; }
+}
