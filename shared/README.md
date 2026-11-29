@@ -56,3 +56,4 @@ Chrome: `#fl-nav .fl-nav .fl-brand .fl-links .fl-dd .fl-subnav .fl-footer`
 - localStorage keys start with `fl2:`. Theme is `fl2:theme`.
 - `?theme=light|dark` forces a theme; `?still=1` turns off motion (used for screenshots).
 - Every Sankey must keep its table alternative (`table: true`, the default).
+mountSankey labels: all labels are drawn on a top layer. A label that hits another node or label drops its amount, then hides if it still collides (the table keeps every number). API unchanged.

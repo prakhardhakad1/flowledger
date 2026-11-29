@@ -47,9 +47,20 @@ export function mountSankey(host, opts = {}) {
       const s = p.cloneNode(false); s.setAttribute('class', 'spark'); s.setAttribute('aria-hidden', 'true'); links.append(s);
     }
     if (alt) alt.innerHTML = renderSankeyTable(layout, { caption, format: (v) => format(v, false) });
-    if (narrow) { // hide a label that would overprint another; the table below keeps every number
-      const seen = [], texts = [...sk.querySelectorAll('.nodes text')].sort((a, b) => (a.getAttribute('text-anchor') === 'end' ? 0 : 1) - (b.getAttribute('text-anchor') === 'end' ? 0 : 1));
-      for (const t of texts) { const r = t.getBBox(); if (seen.some((s) => r.x < s.x + s.width && s.x < r.x + r.width && r.y < s.y + s.height && s.y < r.y + r.height)) t.style.display = 'none'; else seen.push(r); }
+    { // labels go on top of every node; a label that hits another node or label loses its amount, then hides (the table keeps every number)
+      const nodes = sk.querySelector('.nodes'), svg = nodes.ownerSVGElement;
+      const texts = [...nodes.querySelectorAll('text')];
+      const rects = texts.map((t) => ({ t, r: t.parentNode.querySelector('rect') }));
+      const hit = (a, b) => a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+      const box = (e) => { const b = e.getBBox(); return { x: b.x, y: b.y, width: b.width, height: b.height }; };
+      const layer = document.createElementNS('http://www.w3.org/2000/svg', 'g'); layer.setAttribute('class', 'labels'); svg.append(layer);
+      texts.forEach((t) => layer.append(t));
+      const seen = [], ordered = texts.slice().sort((a, b) => (a.getAttribute('text-anchor') === 'end' ? 0 : 1) - (b.getAttribute('text-anchor') === 'end' ? 0 : 1));
+      const clash = (t) => { const r = box(t); return rects.some((o) => o.t !== t && hit(r, box(o.r))) || seen.some((s) => hit(r, s)); };
+      for (const t of ordered) {
+        if (clash(t)) { const full = t.textContent, cut = full.search(/\s\S*[\d₹]\S*$/); if (cut > 0) t.textContent = full.slice(0, cut); }
+        if (clash(t)) t.style.display = 'none'; else seen.push(box(t));
+      }
     }
   };
   const redraw = raf(draw);
